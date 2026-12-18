@@ -12,14 +12,16 @@
      the roles               @theme inline: the names component kits read (shadcn's), so a kit takes the brand by
                              this import alone
      the grounds             @layer base: each ground and the dark theme set the roles
-     the pieces              @utility, one class each, as Tailwind's own packages ship theirs: a site emits only the
-                             pieces its pages use, a variant works on any (md:btn-sm), and a plain utility beside one
-                             still overrides it, since Tailwind orders utilities by how many properties they set
-     Charlie and the icons   @layer components: the rules that read more than one class
+     the pieces              @utility, one class each with its states and children nested, as Tailwind's own
+                             packages ship theirs: a site emits only the pieces its pages use, a variant works on any
+                             (md:btn-sm), and a plain utility beside one still overrides it, since Tailwind orders
+                             utilities by how many properties they set
+
+   A site's Tailwind finds a piece by its whole name, so a script that writes one writes the name whole.
 
    Its variables are of three kinds. The roles (shadcn's names, plus pen, link, pen-width and the two hovers) are the
-   contract: the grounds set them, every piece reads them, and a site may read them or set pen-width. A piece's input
-   is set on the element by the script that draws it (--level on the charge gauge). Every other variable is this
+   contract: the grounds set them, every piece reads them, and a site may read them or set pen-width on its root. A
+   piece's input is set on the element by the script that draws it (--level on the charge gauge). Every other variable is this
    file's own and carries --ship-, as Tailwind's carry --tw-: a site never sets one.
 
    A site serves the two fonts and declares their faces; this file names the families. */
@@ -118,6 +120,11 @@
 /* -------- the grounds -------- */
 
 @layer base {
+  /* The pen's width is the site's, never a ground's: 2 px, and 1.5 px in an app, which sets it on its own root. */
+  :root {
+    --pen-width: 2px;
+  }
+
   /* Light, on Wool: Wool carries the space, White the cards, Ink every word and the action. The secondary is the
      other light color: White on the ground, and inside a card the ground's own color. A card also takes back the
      link and the small words a ground may have changed (the --ship-*-in-card values). A Coral ground keeps all of
@@ -130,7 +137,6 @@
     --muted-foreground: var(--color-mute);
     --border: var(--color-line);
     --pen: var(--color-ink);
-    --pen-width: 2px;
     --link: var(--color-raddle);
     --primary: var(--color-ink);
     --primary-hover: var(--color-ink-hover);
@@ -329,7 +335,6 @@
   gap: var(--ship-btn-gap, 0.5rem);
   height: var(--ship-btn-height, 3rem);
   padding-inline: var(--ship-btn-padding, calc(var(--ship-btn-height, 3rem) / 2));
-  border: 0;
   border-radius: 9999px;
   font-family: var(--font-sans);
   font-size: var(--ship-btn-text, 1rem);
@@ -462,56 +467,43 @@
   &::placeholder {
     color: var(--muted-foreground);
   }
-  &:focus,
-  &:focus-visible {
+  &:focus {
     border-color: var(--pen);
     box-shadow: inset 0 0 0 1px var(--pen);
     outline: none;
   }
 }
 
-/* -------- Charlie and the icons -------- */
+/* -------- the pieces: Charlie -------- */
 
-/* The rules that read more than one class: a state (`.ic.spin`, `.charge.on`) or a child (`.charlie svg`,
-   `.charge > b`). A utility is one class, so these are component rules, which is what the components layer holds. */
-@layer components {
-  /* An icon from the brand's set sits in the color of the words around it; the loader turns. */
-  .ic {
-    flex: none;
-  }
-
-  .ic.spin {
-    animation: spin 1s linear infinite;
-  }
-
-  /* The Charlie you can rub: a finger rubs sideways and the page still scrolls. */
-  .charlie svg {
+/* The Charlie you can rub: a finger rubs sideways and the page still scrolls. */
+@utility charlie {
+  & svg {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 1;
     touch-action: pan-y;
   }
+}
 
-  /* The charge gauge under it: the pen's 2 px Ink outline and an Ink fill, as charged as Charlie is (--level, 0 to 1,
-     from chargeOf()). It shows once the charge starts and fades after the zap; its room is kept, so nothing moves. */
-  .charge {
-    --level: 0;
-    width: 132px;
-    height: 14px;
-    padding: 2px;
-    border: 2px solid var(--color-ink);
-    border-radius: 9999px;
-    opacity: 0;
-    transition: opacity 0.5s;
-  }
-
-  .charge.on {
+/* The charge gauge under it: the pen's 2 px Ink outline and an Ink fill, as charged as Charlie is (--level, 0 to 1,
+   from chargeOf()). It shows once the charge starts (on) and fades after the zap, in Charlie's own timing; its room
+   is kept, so nothing moves. */
+@utility charge {
+  --level: 0;
+  width: 132px;
+  height: 14px;
+  padding: 2px;
+  border: 2px solid var(--color-ink);
+  border-radius: 9999px;
+  opacity: 0;
+  transition: opacity 0.5s;
+  &.on {
     opacity: 1;
     transition-duration: 0.2s;
   }
-
-  .charge > b {
+  & > b {
     display: block;
     width: calc(var(--level) * 100%);
     height: 100%;

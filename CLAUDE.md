@@ -27,7 +27,7 @@ publishes to `latest` from `main` only.
 use. So the file in the tarball is the file reviewed and tested, with no build step, as `tailwindcss` ships its own
 `theme.css` and shadcn its `tailwind.css`.
 
-Six parts, in this order (the file's header lists them):
+Five parts, in this order (the file's header lists them):
 
 | Part | Form | Holds |
 |---|---|---|
@@ -35,8 +35,7 @@ Six parts, in this order (the file's header lists them):
 | The palette | `@theme` | The brand's colors by their own names (`coral`, `raddle`, `ink`, `wool`, `white`, the helpers, the four status pairs), the three font families, the corner scale. Tailwind's colors, faces and shadows are cleared with `initial` |
 | The roles | `@theme inline` | The names component kits read (shadcn's), plus the pen, the link and the two hovers, each pointing at a variable the grounds set |
 | The grounds | `@layer base` | `:root`, `ground-wool`, `ground-white`, `ground-coral` and `.dark` set the roles; focus rings; borders |
-| The pieces | `@utility` | `btn`, `link`, `address`, `status`, `card`, `panel`, `drop`, `field`, the headlines |
-| Charlie and the icons | `@layer components` | The rules that read more than one class: `.ic.spin`, `.charlie svg`, the charge gauge |
+| The pieces | `@utility` | `btn`, `link`, `address`, `status`, `card`, `panel`, `drop`, `field`, the headlines, `charlie` and its `charge` gauge |
 
 - **The roles are inline,** so `bg-card` compiles to `var(--card)` and follows the ground it sits in. CSS written by
   hand reads a role the same way, `var(--card)`; `var(--color-card)` would hold the root's value inside every ground.
@@ -44,16 +43,21 @@ Six parts, in this order (the file's header lists them):
   the pieces its pages use, a variant works on any of them (`md:btn-sm`), and a plain utility beside one still
   overrides it, since Tailwind orders utilities by how many properties they set. So a component that uses a piece
   carries no utility that restyles it.
-- **A rule that reads more than one class** (a state, a child) can't be a utility, and sits in `@layer components`.
+- **A piece's states and children nest inside it** (`&:focus`, `&.on`, `& > b`), as in Tailwind's own packages, so
+  the file has no components layer. A site's Tailwind finds a piece only by its whole name, so a script that writes
+  one writes the name whole, as Tailwind's docs require.
 - **A Coral ground resets the roles to light,** so role classes are right inside one; `dark:` is for the rare color
   outside the roles, and never used on Coral.
 - **The variables are of three kinds.** The roles are the contract: shadcn's names plus `pen`, `link`, `pen-width`
-  and the two hovers; the grounds set them, every piece reads them, and a site may read them or set `pen-width`. A
+  and the two hovers; the grounds set them, every piece reads them, and a site may read them or set `pen-width` on
+  its root, which no ground resets. A
   piece's input is set on the element by the script that draws it (`--level` on the charge gauge). Every other
   variable is the file's own and carries `--ship-`, as Tailwind's carry `--tw-`: a site never sets one. A test holds
   every variable the file sets or reads to one of the three.
 - **What Tailwind already does stays Tailwind's:** the page font is its `--default-font-family`, pointed at the
-  brand's sans, and a button moves with its `--default-transition-duration` and timing function.
+  brand's sans; a button moves with its `--default-transition-duration` and timing function, and takes its
+  `border: 0` from Tailwind's base; and the brand's icons carry Tailwind's own `shrink-0` and `animate-spin`, so the
+  file holds no icon rule.
 - **Corners sit on the scale kits read:** `rounded-md` is a field (10 px), `rounded-xl` a card, a panel and the drop
   zone (16 px).
 
@@ -67,8 +71,8 @@ with its test. Never add a color, a shadow or a piece the brand hasn't decided.
 `tests/theme.test.js` compiles the stylesheet with Tailwind's own CLI, from a page that imports the package by name
 as a site does, and asserts the compiled rules: the palette's values, what is cleared, the roles, the corners, that a
 piece is emitted only when a page uses it and gives way to a utility beside it, an address's weight on each ground,
-Tailwind's own font and transition, the three kinds of variable, the component rules, and the dark variant. Each
-expected value is written as a literal.
+Tailwind's own font, transition and border, the pen's width, the nested states with no components layer, the three
+kinds of variable, and the dark variant. Each expected value is written as a literal.
 
 ```bash
 pnpm test:ci        # the suite

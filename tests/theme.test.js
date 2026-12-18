@@ -13,6 +13,7 @@ const PAGE = [
   'bg-card bg-primary text-muted-foreground border-border ring-ring bg-destructive text-destructive-foreground',
   'rounded-md rounded-xl font-headline font-mono dark:bg-ink',
   'btn btn-sm btn-primary btn-secondary card panel drop field status status-live link address address-hero',
+  'charge',
 ].join(' ');
 
 let site;
@@ -90,6 +91,11 @@ describe('the roles', () => {
   it('keep words Ink on Coral', () => {
     expect(css).toMatch(/\n\s*\.ground-coral \{[^}]*--muted-foreground: var\(--color-ink\);/);
   });
+
+  it('leave the pen’s width to the site: set once on the root, and never by a ground', () => {
+    expect(css).toMatch(/\n\s*:root \{\s*--pen-width: 2px;\s*\}/);
+    expect(css.match(/--pen-width: /g)).toHaveLength(1);
+  });
 });
 
 describe('the page', () => {
@@ -114,6 +120,22 @@ describe('the pieces', () => {
     expect(layerOf(css.indexOf('.card {'))).toBe('utilities');
     expect(rule('.headline-hero')).toBeNull();
     expect(rule('.btn-icon')).toBeNull();
+  });
+
+  it('nest their states and children, so the file has no components layer', () => {
+    const source = readFileSync(join(ROOT, 'index.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(source).not.toContain('@layer components');
+    expect(css).not.toContain('@layer components');
+    expect(rule('.field')).toContain('&:focus {');
+    expect(rule('.field')).not.toContain('focus-visible');
+    expect(rule('.charge')).toContain('&.on {');
+    expect(rule('.charge')).toContain('& > b {');
+    expect(layerOf(css.indexOf('.charge {'))).toBe('utilities');
+    expect(rule('.charlie')).toBeNull();
+  });
+
+  it('leave to Tailwind what its base already does', () => {
+    expect(rule('.btn')).not.toMatch(/\bborder:/);
   });
 
   it('give way to a plain utility beside them', () => {
@@ -146,14 +168,6 @@ describe('the pieces', () => {
     expect(rule('.address-hero')).not.toContain('.dark');
     expect(css).toMatch(/:root, \.ground-coral \{[^}]*--ship-address-weight: 400;/);
     expect(css).toMatch(/\n\s*\.dark \{[^}]*--ship-address-weight: 500;/);
-  });
-});
-
-describe('Charlie and the icons', () => {
-  it('are component rules, there whether a page uses them or not', () => {
-    const at = css.indexOf('.charge > b {');
-    expect(at).toBeGreaterThan(-1);
-    expect(layerOf(at)).toBe('components');
   });
 });
 

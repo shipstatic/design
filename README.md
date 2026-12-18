@@ -25,9 +25,11 @@ colors and shadows are cleared: only the brand's draw.
 | `card`, `panel`, `drop` | A surface, one outlined by the pen, the drop zone |
 | `field` | A text field |
 | `headline-hero`, `headline-page`, `headline-section` | A headline, by its slot |
+| `charlie`, `charge` (`on` while charging) | A Charlie you can rub, and its charge gauge |
 
-A site may read the roles and set `--pen-width` (the outline, 2 px; 1.5 px in an app). The `--ship-*` variables are
-the file's own: never set one.
+A site may read the roles and set `--pen-width` on its root (the outline, 2 px; 1.5 px in an app). The `--ship-*`
+variables are the file's own: never set one. Write each class whole, in a script too: Tailwind finds a class only by its
+complete name.
 
 Fonts are not included: a site serves Fraunces and DM Mono itself and declares their faces; this file names the
 families (`font-headline`, `font-sans`, `font-mono`).
