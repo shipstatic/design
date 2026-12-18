@@ -1,0 +1,64 @@
+{
+  "name": "@shipstatic/tailwind",
+  "version": "1.0.0-beta.0",
+  "description": "ShipStatic's look for Tailwind CSS v4: the brand's colors, roles, faces and corners, and the classes for its buttons, labels, cards, panels, drop zone and fields.",
+  "keywords": [
+    "shipstatic",
+    "tailwindcss",
+    "tailwind",
+    "theme",
+    "css"
+  ],
+  "homepage": "https://shipstatic.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shipstatic/tailwind.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shipstatic/tailwind/issues"
+  },
+  "license": "MIT",
+  "author": "ShipStatic",
+  "type": "module",
+  "style": "./index.css",
+  "exports": {
+    ".": {
+      "style": "./index.css",
+      "default": "./index.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.css",
+    "README.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "packageManager": "pnpm@10.12.4",
+  "scripts": {
+    "test": "vitest",
+    "test:ci": "vitest --run",
+    "check:package": "publint",
+    "prepare": "git config core.hooksPath scripts/githooks",
+    "lint": "biome check .",
+    "format": "biome format --write ."
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.5",
+    "@tailwindcss/cli": "4.3.3",
+    "publint": "^0.3.25",
+    "tailwindcss": "4.3.3",
+    "vitest": "^4.1.12"
+  }
+}

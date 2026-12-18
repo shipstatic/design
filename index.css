@@ -1,0 +1,521 @@
+/* @shipstatic/tailwind: ShipStatic's look for Tailwind CSS v4. The rules are the brand's chapter 12, Components; the
+   values are its chapters 4 and 5. A site imports it right after Tailwind and adds only its layout:
+
+     @import "tailwindcss";
+     @import "@shipstatic/tailwind";
+
+   The file is Tailwind source, compiled by the site's own Tailwind, in this order:
+
+     the dark variant        `dark:` is the `dark` class
+     the palette             @theme: the brand's colors, faces and corners; Tailwind's own colors, faces and shadows
+                             are cleared, so a class for something the brand doesn't have draws nothing
+     the roles               @theme inline: the names component kits read (shadcn's), so a kit takes the brand by
+                             this import alone
+     the grounds             @layer base: each ground and the dark theme set the roles
+     the pieces              @utility, one class each, as Tailwind's own packages ship theirs: a site emits only the
+                             pieces its pages use, a variant works on any (md:btn-sm), and a plain utility beside one
+                             still overrides it, since Tailwind orders utilities by how many properties they set
+     Charlie and the icons   @layer components: the rules that read more than one class
+
+   Its variables are of three kinds. The roles (shadcn's names, plus pen, link, pen-width and the two hovers) are the
+   contract: the grounds set them, every piece reads them, and a site may read them or set pen-width. A piece's input
+   is set on the element by the script that draws it (--level on the charge gauge). Every other variable is this
+   file's own and carries --ship-, as Tailwind's carry --tw-: a site never sets one.
+
+   A site serves the two fonts and declares their faces; this file names the families. */
+
+/* -------- the dark variant -------- */
+
+/* `dark:` is the dark theme, turned on by the `dark` class: on <html> for a whole page, or on any part drawn on Ink.
+   Tailwind's documented form. A Coral ground resets the roles to light, so a role class is right inside one; `dark:`
+   is for the rare color outside the roles, and never used on Coral. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* -------- the palette -------- */
+
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+
+  /* The five colors. Coral is a ground, never text and never a button; Raddle is the coral for links and focus. */
+  --color-coral: #ff7f6b;
+  --color-raddle: #c2412f;
+  --color-ink: #211e1c;
+  --color-wool: #fff6ed;
+  --color-white: #ffffff;
+
+  /* The helpers, by the names docs/04-color.md gives them. */
+  --color-tint: #ffe9df;
+  --color-line: #eadfd3;
+  --color-body: #4a433d;
+  --color-mute: #6e655e;
+  --color-ink-hover: #3a3431;
+  --color-pill-hover: #fbefe3;
+  --color-dark-card: #2e2926;
+  --color-dark-mute: #bdb3aa;
+
+  /* Status: each a text on its own soft background, always with its word and its icon. */
+  --color-live: #1c7a45;
+  --color-live-bg: #e2f4e8;
+  --color-pending: #8a5a00;
+  --color-pending-bg: #fff1c9;
+  --color-failed: #a3172f;
+  --color-failed-bg: #fbe1e6;
+  --color-offline: #5e5650;
+  --color-offline-bg: #efe9e3;
+
+  /* The three faces. Fraunces is a person talking (headlines from 26 px), the system font is the product at work,
+     DM Mono is a link a person reads and the command line. */
+  --font-headline: "Fraunces", "Fraunces Fallback", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, Menlo, monospace;
+
+  /* Corners, on the scale component kits read: a field is rounded-md (10 px), a card, a panel and the drop zone are
+     rounded-xl (16 px); never under 10 px on any of them. Buttons and labels are fully round. */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+/* -------- the roles -------- */
+
+/* The roles, which every surface is written in. Each flips with the ground and the theme; the brand's names above
+   never do. The names are the ones component kits read (background, card, popover, primary, secondary, muted, accent,
+   destructive, border, input, ring), with the brand's own beside them: the pen, the link and the two hovers. Inline,
+   so a class reads the role where it is used (bg-card is var(--card)); CSS written by hand reads it the same way,
+   var(--card), because var(--color-card) would hold the root's value inside every ground and the dark theme. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--secondary-hover);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--secondary-hover);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--color-failed);
+  --color-destructive-foreground: var(--color-white);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--link);
+  --color-pen: var(--pen);
+  --color-link: var(--link);
+}
+
+/* -------- the grounds -------- */
+
+@layer base {
+  /* Light, on Wool: Wool carries the space, White the cards, Ink every word and the action. The secondary is the
+     other light color: White on the ground, and inside a card the ground's own color. A card also takes back the
+     link and the small words a ground may have changed (the --ship-*-in-card values). A Coral ground keeps all of
+     these in both themes. */
+  :root,
+  .ground-coral {
+    --background: var(--color-wool);
+    --foreground: var(--color-ink);
+    --card: var(--color-white);
+    --muted-foreground: var(--color-mute);
+    --border: var(--color-line);
+    --pen: var(--color-ink);
+    --pen-width: 2px;
+    --link: var(--color-raddle);
+    --primary: var(--color-ink);
+    --primary-hover: var(--color-ink-hover);
+    --primary-foreground: var(--color-wool);
+    --secondary: var(--color-white);
+    --secondary-hover: var(--color-pill-hover);
+    --ship-secondary-in-card: var(--color-wool);
+    --ship-link-in-card: var(--color-raddle);
+    --ship-muted-in-card: var(--color-mute);
+    --ship-address-weight: 400;
+  }
+
+  /* The two light grounds: on Wool the cards are White; a White ground turns them around, and its cards are Wool. */
+  .ground-wool {
+    --background: var(--color-wool);
+    --card: var(--color-white);
+    --secondary: var(--color-white);
+    --ship-secondary-in-card: var(--color-wool);
+  }
+
+  .ground-white {
+    --background: var(--color-white);
+    --card: var(--color-wool);
+    --secondary: var(--color-wool);
+    --ship-secondary-in-card: var(--color-white);
+  }
+
+  /* Dark, on Ink: the action turns Wool, links are Wool, a card is a step lighter than the ground, and an address is
+     DM Mono at 500, which holds its strokes on a dark ground. */
+  .dark {
+    --background: var(--color-ink);
+    --foreground: var(--color-white);
+    --card: var(--color-dark-card);
+    --muted-foreground: var(--color-dark-mute);
+    --border: var(--color-ink-hover);
+    --pen: var(--color-mute);
+    --link: var(--color-wool);
+    --primary: var(--color-wool);
+    --primary-hover: var(--color-white);
+    --primary-foreground: var(--color-ink);
+    --secondary: var(--color-ink-hover);
+    --secondary-hover: var(--color-body);
+    --ship-secondary-in-card: var(--color-ink-hover);
+    --ship-link-in-card: var(--color-wool);
+    --ship-muted-in-card: var(--color-dark-mute);
+    --ship-address-weight: 500;
+  }
+
+  /* In the dark theme the two grounds are Ink and the card's step lighter, the same way round. */
+  .dark .ground-wool,
+  .ground-wool.dark {
+    --background: var(--color-ink);
+    --card: var(--color-dark-card);
+    --secondary: var(--color-ink-hover);
+    --ship-secondary-in-card: var(--color-ink-hover);
+  }
+
+  .dark .ground-white,
+  .ground-white.dark {
+    --background: var(--color-dark-card);
+    --card: var(--color-ink);
+    --secondary: var(--color-ink-hover);
+    --ship-secondary-in-card: var(--color-ink-hover);
+  }
+
+  /* A ground paints itself; bands meet in a straight color change, with no line between them. */
+  body,
+  .ground-wool,
+  .ground-white,
+  .dark {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  /* Words on Coral are Ink, the small ones and the links included. */
+  .ground-coral {
+    --muted-foreground: var(--color-ink);
+    --link: var(--color-ink);
+    background-color: var(--color-coral);
+    color: var(--color-ink);
+  }
+
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--border);
+  }
+
+  /* Focus rings are Raddle (Wool on Ink), on every control. */
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+  }
+}
+
+/* -------- the pieces: type -------- */
+
+/* Fraunces is a person talking: one class per slot, each carrying the whole look (the face at 400, SOFT 100, WONK 0,
+   the size at both widths, the spacing and balanced wrapping). Nothing under 26 px is a headline. */
+@utility headline-hero {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 0;
+  font-synthesis: none;
+  font-size: 2.5rem;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  @variant sm {
+    font-size: 3.25rem;
+  }
+  @variant lg {
+    font-size: 3.75rem;
+  }
+}
+
+@utility headline-page {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 0;
+  font-synthesis: none;
+  font-size: 2.25rem;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  @variant md {
+    font-size: 3rem;
+  }
+}
+
+@utility headline-section {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 0;
+  font-synthesis: none;
+  font-size: 1.75rem;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  @variant md {
+    font-size: 2.125rem;
+  }
+}
+
+/* -------- the pieces: links -------- */
+
+/* A link in a sentence: the link color, underlined, in the words' own face. */
+@utility link {
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  @variant hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* An address a person reads: DM Mono at 0.92 of the words around it, at its ground's weight. */
+@utility address {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  font-weight: var(--ship-address-weight);
+}
+
+/* The link as the hero: the address a person just got, set big in DM Mono with a link-colored underline. */
+@utility address-hero {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: var(--ship-address-weight);
+  line-height: 1.3;
+  color: var(--foreground);
+  text-decoration-line: underline;
+  text-decoration-color: var(--link);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* -------- the pieces: buttons -------- */
+
+/* A button is a pill: fully round, no outline, the system font at 600. Hover changes the color, never the position,
+   with Tailwind's default transition, so a site's own timing applies. Two heights (48 px, and 36 px with btn-sm),
+   each padded by half its height; btn-icon makes it a circle. The size classes set only the button's measures, so
+   they combine with any kind. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ship-btn-gap, 0.5rem);
+  height: var(--ship-btn-height, 3rem);
+  padding-inline: var(--ship-btn-padding, calc(var(--ship-btn-height, 3rem) / 2));
+  border: 0;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: var(--ship-btn-text, 1rem);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition-property: background-color;
+  transition-timing-function: var(--default-transition-timing-function);
+  transition-duration: var(--default-transition-duration);
+}
+
+@utility btn-sm {
+  --ship-btn-height: 2.25rem;
+  --ship-btn-text: 0.875rem;
+  --ship-btn-gap: 0.375rem;
+}
+
+@utility btn-icon {
+  --ship-btn-padding: 0;
+  width: var(--ship-btn-height, 3rem);
+}
+
+/* The action is the opposite of the ground: an Ink pill, a Wool one on Ink. */
+@utility btn-primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  @variant hover {
+    background-color: var(--primary-hover);
+  }
+}
+
+/* The secondary: a pill in the other light color, warming on hover. */
+@utility btn-secondary {
+  background-color: var(--secondary);
+  color: var(--foreground);
+  @variant hover {
+    background-color: var(--secondary-hover);
+  }
+}
+
+/* -------- the pieces: status labels -------- */
+
+/* A tinted pill, never outlined: a status always carries its word and its icon, never its color alone. */
+@utility status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3125rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@utility status-live {
+  background-color: var(--color-live-bg);
+  color: var(--color-live);
+}
+
+@utility status-pending {
+  background-color: var(--color-pending-bg);
+  color: var(--color-pending);
+}
+
+@utility status-failed {
+  background-color: var(--color-failed-bg);
+  color: var(--color-failed);
+}
+
+@utility status-offline {
+  background-color: var(--color-offline-bg);
+  color: var(--color-offline);
+}
+
+/* -------- the pieces: surfaces -------- */
+
+/* A card: the other light color, with no outline. Inside it the secondary takes the ground's color, so a button keeps
+   standing out from what it sits on, and the link and the small words are the card's own. */
+@utility card {
+  --secondary: var(--ship-secondary-in-card);
+  --link: var(--ship-link-in-card);
+  --muted-foreground: var(--ship-muted-in-card);
+  background-color: var(--card);
+  color: var(--foreground);
+  border-radius: var(--radius-xl);
+}
+
+/* A panel: a card the pen outlines, around the group and never around each item; rows inside are divided by the warm
+   hairline (divide-y divide-border). The pen is 2 px, and 1.5 px in the product (--pen-width on its root). */
+@utility panel {
+  --secondary: var(--ship-secondary-in-card);
+  --link: var(--ship-link-in-card);
+  --muted-foreground: var(--ship-muted-in-card);
+  background-color: var(--card);
+  color: var(--foreground);
+  border: var(--pen-width) solid var(--pen);
+  border-radius: var(--radius-xl);
+}
+
+/* The drop zone: a card the pen outlines dashed, which says you can drop here. While files are over it, it takes the
+   Tint (bg-tint). */
+@utility drop {
+  --secondary: var(--ship-secondary-in-card);
+  --link: var(--ship-link-in-card);
+  --muted-foreground: var(--ship-muted-in-card);
+  background-color: var(--card);
+  color: var(--foreground);
+  border: var(--pen-width) dashed var(--pen);
+  border-radius: var(--radius-xl);
+}
+
+/* -------- the pieces: fields -------- */
+
+/* A field: the card's color, the hairline at rest, and on focus the pen, which is its focus ring. */
+@utility field {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--card);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  &::placeholder {
+    color: var(--muted-foreground);
+  }
+  &:focus,
+  &:focus-visible {
+    border-color: var(--pen);
+    box-shadow: inset 0 0 0 1px var(--pen);
+    outline: none;
+  }
+}
+
+/* -------- Charlie and the icons -------- */
+
+/* The rules that read more than one class: a state (`.ic.spin`, `.charge.on`) or a child (`.charlie svg`,
+   `.charge > b`). A utility is one class, so these are component rules, which is what the components layer holds. */
+@layer components {
+  /* An icon from the brand's set sits in the color of the words around it; the loader turns. */
+  .ic {
+    flex: none;
+  }
+
+  .ic.spin {
+    animation: spin 1s linear infinite;
+  }
+
+  /* The Charlie you can rub: a finger rubs sideways and the page still scrolls. */
+  .charlie svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    touch-action: pan-y;
+  }
+
+  /* The charge gauge under it: the pen's 2 px Ink outline and an Ink fill, as charged as Charlie is (--level, 0 to 1,
+     from chargeOf()). It shows once the charge starts and fades after the zap; its room is kept, so nothing moves. */
+  .charge {
+    --level: 0;
+    width: 132px;
+    height: 14px;
+    padding: 2px;
+    border: 2px solid var(--color-ink);
+    border-radius: 9999px;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+
+  .charge.on {
+    opacity: 1;
+    transition-duration: 0.2s;
+  }
+
+  .charge > b {
+    display: block;
+    width: calc(var(--level) * 100%);
+    height: 100%;
+    border-radius: 9999px;
+    background: var(--color-ink);
+  }
+}
