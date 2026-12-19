@@ -1,5 +1,5 @@
-/* @shipstatic/tailwind: ShipStatic's look for Tailwind CSS v4. The rules are the brand's chapter 12, Components; the
-   values are its chapters 4 and 5. A site imports it right after Tailwind and adds only its layout:
+/* @shipstatic/tailwind: ShipStatic's look for Tailwind CSS v4, as the brand defines it: its colors, faces and
+   corners, the roles they play, and its pieces. A site imports it right after Tailwind and adds only its layout:
 
      @import "tailwindcss";
      @import "@shipstatic/tailwind";
@@ -21,8 +21,8 @@
 
    Its variables are of three kinds. The roles (shadcn's names, plus pen, link, pen-width and the two hovers) are the
    contract: the grounds set them, every piece reads them, and a site may read them or set pen-width on its root. A
-   piece's input is set on the element by the script that draws it (--level on the charge gauge). Every other variable is this
-   file's own and carries --ship-, as Tailwind's carry --tw-: a site never sets one.
+   piece's input is set on the element by the script that draws it (--level on the charge gauge). Every other
+   variable is this file's own and carries --ship-, as Tailwind's carry --tw-: a site never sets one.
 
    A site serves the two fonts and declares their faces; this file names the families. */
 
@@ -50,7 +50,7 @@
   --color-wool: #fff6ed;
   --color-white: #ffffff;
 
-  /* The helpers, by the names docs/04-color.md gives them. */
+  /* The helpers, by the brand's names for them. */
   --color-tint: #ffe9df;
   --color-line: #eadfd3;
   --color-body: #4a433d;
@@ -488,8 +488,8 @@
 }
 
 /* The charge gauge under it: the pen's 2 px Ink outline and an Ink fill, as charged as Charlie is (--level, 0 to 1,
-   from chargeOf()). It shows once the charge starts (on) and fades after the zap, in Charlie's own timing; its room
-   is kept, so nothing moves. */
+   set by the script that draws Charlie). It shows once the charge starts (on) and fades after the zap, in Charlie's
+   own timing; its room is kept, so nothing moves. */
 @utility charge {
   --level: 0;
   width: 132px;

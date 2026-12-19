@@ -87,6 +87,6 @@ version publishes to `latest` from `main`. `ci.yml` is the trusted publisher: ne
 
 ## Tooling
 
-Biome, Tailwind and the CLI are exact-pinned. `biome.jsonc` carries two marked deviations: the CSS parser reads
-Tailwind's directives, and `noDuplicateProperties` is off for CSS, because Biome reads a nested `@variant` as a
-duplicate.
+Biome, Tailwind and the CLI are exact-pinned. `biome.jsonc` carries one marked deviation: the CSS parser reads
+Tailwind's directives. Biome lints the grounds and does not read inside a `@utility`, so a piece's declarations are
+held by the suite's compiled rules.
