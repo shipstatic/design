@@ -1,7 +1,7 @@
 # @shipstatic/tailwind
 
-ShipStatic's look for Tailwind CSS v4: the brand's colors, the roles they play, the three faces and the corners, and
-the classes for its buttons, status labels, cards, panels, drop zone and fields.
+ShipStatic's look for Tailwind CSS v4: the brand's colors, roles, faces and corners, and the classes for its buttons,
+labels, cards, panels, drop zone and fields.
 
 ```bash
 pnpm add @shipstatic/tailwind
