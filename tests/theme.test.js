@@ -233,9 +233,16 @@ describe('the pieces', () => {
     const at = css.indexOf('button:not(:disabled, [aria-disabled="true"]),');
     expect(at).toBeGreaterThan(-1);
     expect(layerOf(at)).toBe('base');
-    expect(css.slice(at)).toMatch(
-      /^button:not\(:disabled, \[aria-disabled="true"\]\),\s*\[role="button"\]:not\(:disabled, \[aria-disabled="true"\]\) \{\s*cursor: pointer;\s*\}/,
-    );
+    const block = css.slice(at, css.indexOf('}', at) + 1);
+    for (const part of [
+      '[role="button"]:not(:disabled, [aria-disabled="true"])',
+      'input:is([type="button"], [type="reset"], [type="submit"]):not(:disabled)',
+      ':not(:disabled)::file-selector-button',
+      'summary',
+      'cursor: pointer;',
+    ]) {
+      expect(block).toContain(part);
+    }
     expect(rule('.btn')).not.toContain('cursor');
   });
 
