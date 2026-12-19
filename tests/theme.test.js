@@ -229,6 +229,16 @@ describe('the pieces', () => {
     );
   });
 
+  it('show the hand on everything you can click, from the base, and the arrow on a button that can’t be pressed', () => {
+    const at = css.indexOf('button:not(:disabled, [aria-disabled="true"]),');
+    expect(at).toBeGreaterThan(-1);
+    expect(layerOf(at)).toBe('base');
+    expect(css.slice(at)).toMatch(
+      /^button:not\(:disabled, \[aria-disabled="true"\]\),\s*\[role="button"\]:not\(:disabled, \[aria-disabled="true"\]\) \{\s*cursor: pointer;\s*\}/,
+    );
+    expect(rule('.btn')).not.toContain('cursor');
+  });
+
   it('let a text area grow with its words, with no grip', () => {
     expect(rule('.field')).toMatch(
       /&:is\(textarea\) \{[^}]*field-sizing: content;\s*resize: none;/,

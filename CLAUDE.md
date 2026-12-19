@@ -65,7 +65,9 @@ Five parts, in this order (the file's header lists them):
   anything that holds things (a card, a panel, the drop zone, a text area) is `rounded-xl`, 16 px; the rest of the
   scale is for a kit's own insides. A card, a panel and the drop zone share a 24 px inset, the panel's pen drawn
   inside it. A field is a button's 48 px. The three headlines grow together from 360 px to 1280 px, with `clamp()`.
-- **The browser owns no state:** a press shows on every device (`:active`), a hover only where there is one; a
+- **The browser owns no state:** everything you can click shows the hand, a button from the base (Tailwind's base
+  sets it back to the arrow) and a link from the browser, while one that can't be pressed keeps the arrow; a press
+  shows on every device (`:active`), a hover only where there is one; a
   disabled button is at half opacity; selected words are Ink on Coral; a checkbox, a radio and a slider take the
   action's color (`accent-color`); a text area grows with its words.
 
@@ -80,7 +82,7 @@ with its test. Never add a color, a shadow or a piece the brand hasn't decided.
 as a site does, and asserts the compiled rules: the palette's values, what is cleared, the roles and the three
 grounds, the corners, the measures and the headline scale, that a piece is emitted only when a page uses it and gives
 way to a utility beside it, the states, an address's weight on each ground, Tailwind's own font, transition and
-border, the pen's width, the nested states with no components layer, the three kinds of variable, and the dark
+border, the hand on everything you can click, the pen's width, the nested states with no components layer, the three kinds of variable, and the dark
 variant. It then resolves each theme's roles to the colors they end on and measures every pair a person reads: words
 and labels at 4.5:1 or more, the pen at 3:1 against a card, a visible hover on both kinds of button, and a label
 apart from the Tint, in light and in dark. Each expected value and threshold is written as a literal.
