@@ -13,6 +13,7 @@ const PAGE = [
   'bg-card bg-primary text-muted-foreground border-border ring-ring bg-destructive text-destructive-foreground',
   'rounded-md rounded-xl font-headline font-mono dark:bg-ink',
   'btn btn-sm btn-primary btn-secondary card panel drop field status status-live link address address-hero',
+  'headline-page headline-section bg-tint bg-ink-200 bg-coral-100',
   'charge',
 ].join(' ');
 
@@ -66,6 +67,13 @@ describe('the palette', () => {
     expect(rule('.bg-coral')).toContain('background-color: var(--color-coral);');
   });
 
+  it('holds the quiet colors as one scale: Ink, thinned toward Wool', () => {
+    expect(css).toContain('--color-ink-200: #eadfd3;');
+    expect(css).toContain('--color-ink-800: #2e2926;');
+    expect(css).toContain('--color-coral-100: #ffeee7;');
+    expect(css).not.toMatch(/--color-(line|body|mute|pill-hover|ink-hover|dark-card|dark-mute):/);
+  });
+
   it('draws nothing for a color, a shadow or a face the brand does not have', () => {
     expect(rule('.bg-blue-500')).toBeNull();
     expect(rule('.text-zinc-900')).toBeNull();
@@ -84,8 +92,27 @@ describe('the roles', () => {
     expect(rule('.text-destructive-foreground')).toContain('color: var(--color-white);');
   });
 
-  it('turn the action Wool on Ink', () => {
+  it('turn the action, the words and the pen Wool on Ink: the light theme with Ink and Wool swapped', () => {
     expect(css).toMatch(/\.dark \{[^}]*--primary: var\(--color-wool\);/);
+    expect(css).toMatch(/\.dark \{[^}]*--foreground: var\(--color-wool\);/);
+    expect(css).toMatch(/:root, \.ground-coral \{[^}]*--pen: var\(--primary\);/);
+    expect(css).toMatch(/\n\s*\.dark \{[^}]*--pen: var\(--primary\);/);
+  });
+
+  it('make the Tint a role that turns with the theme', () => {
+    expect(rule('.bg-tint')).toContain('background-color: var(--tint);');
+    expect(css).toMatch(/\n\s*\.dark \{[^}]*--tint: var\(--color-coral-900\);/);
+  });
+
+  it('keep three grounds: Wool, Coral and Ink', () => {
+    expect(css).not.toContain('ground-white');
+  });
+
+  it('give the browser’s own controls and selected words the brand’s colors', () => {
+    expect(css).toMatch(/\n\s*body, \.ground-wool, \.dark \{[^}]*accent-color: var\(--primary\);/);
+    expect(css).toMatch(
+      /::selection \{\s*background-color: var\(--color-coral\);\s*color: var\(--color-ink\);/,
+    );
   });
 
   it('keep words Ink on Coral', () => {
@@ -106,11 +133,38 @@ describe('the page', () => {
 });
 
 describe('the corners', () => {
-  it('put a field at 10 px and a card at 16 px on the scale kits read', () => {
-    expect(css).toContain('--radius-md: 0.625rem;');
+  it('are two: round for anything one line high, 16 px for anything that holds things', () => {
     expect(css).toContain('--radius-xl: 1rem;');
-    expect(rule('.card')).toContain('border-radius: var(--radius-xl);');
-    expect(rule('.field')).toContain('border-radius: var(--radius-md);');
+    for (const piece of ['.btn', '.status', '.field'])
+      expect(rule(piece)).toContain('border-radius: 9999px;');
+    for (const piece of ['.card', '.panel', '.drop'])
+      expect(rule(piece)).toContain('border-radius: var(--radius-xl);');
+    expect(rule('.field')).toMatch(/&:is\(textarea\) \{[^}]*border-radius: var\(--radius-xl\);/);
+  });
+});
+
+describe('the measures', () => {
+  it('give a field a button’s height, so the two share a row', () => {
+    expect(rule('.field')).toContain('height: 3rem;');
+    expect(rule('.btn')).toContain('height: var(--ship-btn-height, 3rem);');
+  });
+
+  it('give a card, a panel and the drop zone one inset, with the pen drawn inside it', () => {
+    expect(rule('.card')).toContain('padding: 1.5rem;');
+    expect(rule('.drop')).toContain('padding: 1.5rem;');
+    expect(rule('.panel')).toContain('padding: calc(1.5rem - var(--pen-width));');
+  });
+
+  it('grow the three headlines together with the screen, from 360 px to 1280 px', () => {
+    expect(rule('.headline-page')).toContain(
+      'font-size: clamp(1.875rem, 1.508rem + 1.63vw, 2.8125rem);',
+    );
+    expect(rule('.headline-section')).toContain(
+      'font-size: clamp(1.625rem, 1.429rem + 0.87vw, 2.125rem);',
+    );
+    expect(rule('.headline-page')).not.toContain('@media');
+    const source = readFileSync(join(ROOT, 'index.css'), 'utf8');
+    expect(source).toContain('font-size: clamp(2.125rem, 1.489rem + 2.826vw, 3.75rem);');
   });
 });
 
@@ -119,6 +173,7 @@ describe('the pieces', () => {
     expect(layerOf(css.indexOf('.btn {'))).toBe('utilities');
     expect(layerOf(css.indexOf('.card {'))).toBe('utilities');
     expect(rule('.headline-hero')).toBeNull();
+    expect(rule('.headline-page')).not.toBeNull();
     expect(rule('.btn-icon')).toBeNull();
   });
 
@@ -157,9 +212,41 @@ describe('the pieces', () => {
     );
   });
 
-  it('give the secondary inside a card the ground’s color', () => {
-    expect(rule('.card')).toContain('--secondary: var(--ship-secondary-in-card);');
-    expect(rule('.panel')).toContain('--secondary: var(--ship-secondary-in-card);');
+  it('make the secondary the hairline, in both themes, wherever it sits', () => {
+    expect(css).toMatch(/:root, \.ground-coral \{[^}]*--secondary: var\(--border\);/);
+    expect(css).toMatch(/\n\s*\.dark \{[^}]*--secondary: var\(--border\);/);
+    for (const piece of ['.card', '.panel', '.drop'])
+      expect(rule(piece)).not.toContain('--secondary');
+  });
+
+  it('show a press on every device, and a button that can’t be pressed yet at half opacity', () => {
+    expect(rule('.btn-primary')).toMatch(/&:active \{\s*background-color: var\(--primary-hover\);/);
+    expect(rule('.btn-secondary')).toMatch(
+      /&:active \{\s*background-color: var\(--secondary-hover\);/,
+    );
+    expect(rule('.btn')).toMatch(
+      /&:disabled, &\[aria-disabled="true"\] \{\s*opacity: 0\.5;\s*pointer-events: none;/,
+    );
+  });
+
+  it('let a text area grow with its words, with no grip', () => {
+    expect(rule('.field')).toMatch(
+      /&:is\(textarea\) \{[^}]*field-sizing: content;\s*resize: none;/,
+    );
+  });
+
+  it('give an address on a link the link color, underlined on hover', () => {
+    expect(rule('.address')).toMatch(/&:is\(a\) \{\s*color: var\(--link\);/);
+  });
+
+  it('draw the charge gauge with the pen', () => {
+    expect(rule('.charge')).toContain('border: 2px solid var(--pen);');
+    expect(rule('.charge')).toContain('background: var(--pen);');
+  });
+
+  it('turn a label with the theme, through the file’s own variables', () => {
+    expect(rule('.status-live')).toContain('background-color: var(--ship-live-bg);');
+    expect(css).toMatch(/\n\s*\.dark \{[^}]*--ship-live-bg: var\(--color-live-900\);/);
   });
 
   it('set an address at its ground’s weight: 500 on Ink, and 400 again on Coral', () => {
@@ -187,6 +274,7 @@ describe('the variables', () => {
     'primary-foreground',
     'secondary',
     'secondary-hover',
+    'tint',
     'level',
   ];
 
@@ -216,4 +304,80 @@ describe('dark:', () => {
     expect(css).toContain(':where(.dark, .dark *)');
     expect(css).not.toContain('ground-coral, .ground-coral *');
   });
+});
+
+// Each theme's roles, resolved from the stylesheet to the colors they end on, so every pair a person reads can be
+// measured: words and labels at 4.5:1 or more, the pen at 3:1, and the light and dark themes alike.
+describe('the contrast, in both themes', () => {
+  const source = readFileSync(join(ROOT, 'index.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const block = (selector) => {
+    const at = source.indexOf(`${selector} {`);
+    return Object.fromEntries(
+      [...source.slice(at, source.indexOf('}', at)).matchAll(/(--[a-z0-9-]+):\s*([^;]+);/g)].map(
+        (m) => [m[1], m[2].trim()],
+      ),
+    );
+  };
+  const palette = Object.fromEntries(
+    [...source.matchAll(/(--color-[a-z0-9-]+):\s*(#[0-9a-f]{6}|var\(--color-[a-z0-9-]+\));/g)].map(
+      (m) => [m[1], m[2]],
+    ),
+  );
+  const light = block(':root,\n  .ground-coral');
+  const theme = { light, dark: { ...light, ...block('  .dark') } };
+  const hex = (t, value) => {
+    for (let v = value, n = 0; n < 9; n++) {
+      if (v.startsWith('#')) return v;
+      const name = v.match(/var\((--[a-z0-9-]+)\)/)[1];
+      v = theme[t][name] ?? palette[name];
+    }
+    throw new Error(`${value} does not resolve`);
+  };
+  const lum = (h) => {
+    const [r, g, b] = [1, 3, 5].map((i) => {
+      const c = Number.parseInt(h.slice(i, i + 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const ratio = (t, a, b) => {
+    const [x, y] = [lum(hex(t, `var(${a})`)), lum(hex(t, `var(${b})`))];
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  };
+  const WORDS = [
+    ['--foreground', '--background'],
+    ['--foreground', '--card'],
+    ['--foreground', '--tint'],
+    ['--muted-foreground', '--background'],
+    ['--muted-foreground', '--card'],
+    ['--link', '--background'],
+    ['--link', '--card'],
+    ['--link', '--tint'],
+    ['--primary-foreground', '--primary'],
+    ['--primary-foreground', '--primary-hover'],
+    ['--foreground', '--secondary'],
+    ['--foreground', '--secondary-hover'],
+    ['--ship-live', '--ship-live-bg'],
+    ['--ship-pending', '--ship-pending-bg'],
+    ['--ship-failed', '--ship-failed-bg'],
+    ['--ship-offline', '--ship-offline-bg'],
+  ];
+
+  for (const t of ['light', 'dark']) {
+    it(`reads every word and label at 4.5:1 or more, ${t}`, () => {
+      for (const [a, b] of WORDS)
+        expect(ratio(t, a, b), `${a} on ${b}`).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it(`draws the pen at 3:1 or more against a card, ${t}`, () => {
+      expect(ratio(t, '--pen', '--card')).toBeGreaterThanOrEqual(3);
+    });
+
+    it(`shows a hover on both kinds of button, and a label apart from the Tint, ${t}`, () => {
+      expect(ratio(t, '--primary', '--primary-hover')).toBeGreaterThanOrEqual(1.3);
+      expect(ratio(t, '--secondary', '--secondary-hover')).toBeGreaterThanOrEqual(1.3);
+      expect(ratio(t, '--secondary', '--card')).toBeGreaterThanOrEqual(1.2);
+      expect(ratio(t, '--ship-failed-bg', '--tint')).toBeGreaterThanOrEqual(1.1);
+    });
+  }
 });
