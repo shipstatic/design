@@ -133,17 +133,32 @@ jobs:
       # in the pipeline the lockfile cannot hold.
       - run: npm install -g npm@12.0.2
 
-      # No build step here on purpose: `prepack` builds, so the tarball cannot
-      # contain a stale dist however it is produced — CI, or a local `npm pack`.
-      # `--access` and `--provenance` live in the package's own publishConfig
+      # The first release only. A new package has no settings page until it
+      # exists, so its trusted publisher can be registered only after the first
+      # version is out; that version is published with a token kept in this
+      # environment's NPM_TOKEN secret. Without the secret this step writes
+      # nothing and npm uses OIDC, since an .npmrc token line, even an empty
+      # one, makes npm skip OIDC. Delete this step once the trusted publisher
+      # is registered and the secret is deleted.
+      - name: The first release's token
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          [ -n "$NPM_TOKEN" ] || exit 0
+          printf '//registry.npmjs.org/:_authToken=${NPM_TOKEN}\n' > "$HOME/.npmrc"
+
+      # No build step: the stylesheet is the artifact, so the tarball holds the
+      # file the suite compiled, however it is produced. `--access` and `--provenance` live in the package's own publishConfig
       # for the same reason: the publish contract belongs to the package, not to
       # the one caller that happens to be CI today. The tag is the exception —
       # it is a property of THIS release, not of the package.
       #
-      # Trusted publishing: no NODE_AUTH_TOKEN anywhere in this job — npm
-      # authenticates with a token whenever one is present and attempts OIDC
-      # only in its absence.
+      # Trusted publishing: npm authenticates with a token whenever one is
+      # present and attempts OIDC only in its absence, so after the first
+      # release no token exists in this job.
       - run: npm publish --tag "${{ needs.version.outputs.tag }}"
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   # The registry is the source of truth for "released", so the tag follows the
   # publish rather than preceding it: a failed publish leaves no tag claiming a
