@@ -1,39 +1,54 @@
 {
-  "name": "@shipstatic/tailwind",
-  "version": "1.0.0-beta.4",
-  "description": "ShipStatic's look for Tailwind CSS v4: the brand's colors, roles, faces and corners, and the classes for its buttons, labels, cards, panels, drop zone and fields.",
+  "name": "@shipstatic/design",
+  "version": "1.0.0-beta.5",
+  "description": "ShipStatic's design in one package: the look for Tailwind CSS v4 (colors, roles, type and pieces), Charlie the sheep, the icons and the fonts.",
   "keywords": [
     "shipstatic",
+    "design",
     "tailwindcss",
     "tailwind",
     "theme",
-    "css"
+    "icons"
   ],
   "homepage": "https://shipstatic.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shipstatic/tailwind.git"
+    "url": "git+https://github.com/shipstatic/design.git"
   },
   "bugs": {
-    "url": "https://github.com/shipstatic/tailwind/issues"
+    "url": "https://github.com/shipstatic/design/issues"
   },
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "ShipStatic",
-  "type": "module",
+  "type": "commonjs",
   "style": "./index.css",
   "exports": {
     ".": {
       "style": "./index.css",
       "default": "./index.css"
     },
+    "./sheep.js": "./sheep.js",
+    "./charlie.js": "./charlie.js",
+    "./icons.js": {
+      "types": "./icons.d.ts",
+      "default": "./icons.js"
+    },
+    "./fonts/*": "./fonts/*",
     "./package.json": "./package.json"
   },
   "files": [
     "index.css",
+    "sheep.js",
+    "charlie.js",
+    "icons.js",
+    "icons.d.ts",
+    "fonts",
     "README.md"
   ],
   "sideEffects": [
-    "*.css"
+    "*.css",
+    "./sheep.js",
+    "./charlie.js"
   ],
   "publishConfig": {
     "access": "public",
@@ -57,6 +72,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.5.5",
     "@tailwindcss/cli": "4.3.3",
+    "jsdom": "^30.0.0",
     "publint": "^0.3.25",
     "tailwindcss": "4.3.3",
     "vitest": "^4.1.12"

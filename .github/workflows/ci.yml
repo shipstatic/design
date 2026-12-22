@@ -31,8 +31,8 @@ jobs:
 
       - run: pnpm exec biome ci .
 
-      # No build step: the stylesheet is the artifact, so the suite compiles exactly
-      # what ships, imported by name as a site imports it.
+      # No build step: every file ships as written, so the suite runs exactly what
+      # ships, and compiles the stylesheet by name as a site does.
       - run: pnpm test:ci
 
       # The published artifact itself: the exports map and the files list.
@@ -134,9 +134,8 @@ jobs:
       - run: npm install -g npm@12.0.2
 
 
-      # No build step: the stylesheet is the artifact, so the tarball holds the
-      # file the suite compiled, however it is produced. `--access` and `--provenance` live in the package's own publishConfig
-      # for the same reason: the publish contract belongs to the package, not to
+      # No build step: the tarball holds the files the suite ran, as written.
+      # `--access` and `--provenance` live in the package's own publishConfig for the same reason: the publish contract belongs to the package, not to
       # the one caller that happens to be CI today. The tag is the exception —
       # it is a property of THIS release, not of the package.
       #
@@ -195,7 +194,7 @@ jobs:
       - name: Post to the alerts channel
         env:
           ALERTS_WEBHOOK: ${{ secrets.ALERTS_WEBHOOK }}
-          PACKAGE: '@shipstatic/tailwind'
+          PACKAGE: '@shipstatic/design'
           VERSION: ${{ needs.version.outputs.version }}
           TAG: ${{ needs.version.outputs.tag }}
           PUBLISH: ${{ needs.publish.result }}

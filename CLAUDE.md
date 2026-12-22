@@ -4,23 +4,44 @@ Claude Code instructions for this package.
 
 ## Package Identity
 
-`@shipstatic/tailwind` is ShipStatic's look for Tailwind CSS v4, as one stylesheet: `index.css`. A site imports it
-right after Tailwind and adds only its layout:
+`@shipstatic/design` is ShipStatic's design as files a site uses: the look, Charlie, the icons and the fonts, in one
+package with one version. The brand book decides; this package is the one home of what it decided, and no site keeps a
+copy in its repository: its build takes the files from here.
 
-```css
-@import "tailwindcss";
-@import "@shipstatic/tailwind";
-```
+| File | What it owns |
+|---|---|
+| `index.css` | The look for Tailwind CSS v4, as one stylesheet, imported right after Tailwind |
+| `sheep.js` | The character: its construction, expressions, states and moves, as SVG. It draws, and never touches a page |
+| `charlie.js` | Charlie on a page: the canvas, the pointer, the moments, and when to draw |
+| `icons.js`, `icons.d.ts` | The icon set and its types |
+| `fonts/` | The faces a site serves, with their licenses |
 
-**It is CSS and nothing else.** No components, no JavaScript, no fonts. A site's components (a React kit, templates)
-own behavior and structure, and take their look from this file: the roles for everything, the classes for the pieces
-the brand defines. **It never ships React or any framework code**: the sites that use it run different frameworks and
-versions, and each owns its components.
+**Files as written, with no build step**: what is reviewed and tested is what ships. **It never ships React or any
+framework code**: the sites that use it run different frameworks and versions, and each owns its components.
+
+**The scripts are classic scripts and CommonJS at once.** A page loads `sheep.js` and then `charlie.js` with a script tag
+and shares their names; Node and a bundler load `sheep.js` and `icons.js` by name. So the package is `commonjs`, and
+neither file uses `import` or `export`.
+
+**Three licenses, one `LICENSE`:** the stylesheet is MIT, Charlie and the icons are all rights reserved, the fonts are
+OFL. A new file goes under one of them there.
 
 **Maturity:** pre-release, on `beta`. **Branches:** `development` publishes prereleases to `beta`; a stable version
 publishes to `latest` from `main` only.
 
-## What the file holds
+## Charlie on a page
+
+- **Charlie is painted on a canvas, never put in the page.** Markup swapped in every frame makes the browser lay the
+  page out and look again for what is under the pointer, so the cursor flickers over a link anywhere on the page.
+  Refused, each measured: CSS containment and an iframe (neither stops it), an `<img>` (costs more), and a second
+  renderer that draws the shapes on the canvas (saves little, and is one more thing to keep like the SVG).
+- **Charlie moves on a budget:** 30 drawings a second on any screen, none out of sight or alone for 30 seconds, and
+  always through an upload. A drawing too many looks the same, so `tests/charlie.test.mjs` counts them.
+- **Charlie decides when to draw; the page only says what happened,** with a `charlie` event. No pause and resume: one
+  missed resume would leave Charlie frozen.
+- **With no `sheep.js`, the page still works:** nothing a site does waits on Charlie.
+
+## What the stylesheet holds
 
 **Tailwind source, never compiled here.** The site's own Tailwind compiles it: `@theme` is what creates `bg-coral` and
 `rounded-xl` in the site, `initial` can clear Tailwind's palette only beside it, and a site emits only what its pages
@@ -48,6 +69,8 @@ Five parts, in this order (the file's header lists them):
   one writes the name whole, as Tailwind's docs require.
 - **A Coral ground resets the roles to light,** so role classes are right inside one; `dark:` is for the rare color
   outside the roles, and never used on Coral.
+- **The file names the classes the icons carry** (`@source inline`): Tailwind doesn't read an installed package, so
+  without that line a site's loader would stand still.
 - **The two themes are one system, with Ink and Wool swapped.** Ink does the words, the action and the pen in light,
   and Wool does them on Ink; the secondary is the hairline in both; a hover moves as far in both; the Tint and the
   status labels are thinned toward Wool in light and toward Ink in dark. A palette step never names a job: the roles
@@ -74,12 +97,15 @@ Five parts, in this order (the file's header lists them):
 
 ## Changing it
 
-A change to a value, a role or a piece is a change to the brand first: the brand decides, then this file changes,
+A change to a value, a role, a piece, Charlie or an icon is a change to the brand first: the brand decides, then this file changes,
 with its test. Never add a color, a shadow or a piece the brand hasn't decided.
 
 ## Tests
 
-`tests/theme.test.js` compiles the stylesheet with Tailwind's own CLI, from a page that imports the package by name
+`tests/charlie.test.mjs` runs the two scripts on a page and counts Charlie's drawings; `tests/icons.test.mjs` loads the
+icons and the drawing by name.
+
+`tests/theme.test.mjs` compiles the stylesheet with Tailwind's own CLI, from a page that imports the package by name
 as a site does, and asserts the compiled rules: the palette's values, what is cleared, the roles and the three
 grounds, the corners, the measures and the headline scale, that a piece is emitted only when a page uses it and gives
 way to a utility beside it, the states, an address's weight on each ground, Tailwind's own font, transition and

@@ -1,3 +1,15 @@
+This package holds three kinds of work, each under its own terms.
+
+1. Charlie and the icons: sheep.js, charlie.js, icons.js and icons.d.ts, and
+   every drawing they make. Copyright (c) 2026 ShipStatic. All rights
+   reserved. They are ShipStatic's own character and marks, published for
+   ShipStatic's sites: no permission is given to use, copy or change them.
+
+2. The fonts in fonts/, by their authors, under the SIL Open Font License:
+   fonts/OFL-Fraunces.txt and fonts/OFL-DMMono.txt.
+
+3. Everything else, under the MIT License:
+
 MIT License
 
 Copyright (c) 2026 ShipStatic

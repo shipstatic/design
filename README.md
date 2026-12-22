@@ -1,15 +1,25 @@
-# @shipstatic/tailwind
+# @shipstatic/design
 
-ShipStatic's look for Tailwind CSS v4: the brand's colors, roles, faces and corners, and the classes for its buttons,
-labels, cards, panels, drop zone and fields.
+ShipStatic's design in one package: the look for Tailwind CSS v4 (colors, roles, type and pieces), Charlie the sheep,
+the icons and the fonts. It is made for ShipStatic's own sites.
 
 ```bash
-pnpm add @shipstatic/tailwind
+pnpm add @shipstatic/design
 ```
+
+| File | What it is |
+|---|---|
+| `@shipstatic/design` | The look, one stylesheet for Tailwind CSS v4 |
+| `@shipstatic/design/sheep.js` | Charlie, drawn: every expression, state and move, as SVG |
+| `@shipstatic/design/charlie.js` | Charlie on a page: painted on a canvas, noticing you, resting when nobody is there |
+| `@shipstatic/design/icons.js` | The icons: `icon(id, px)` returns an `<svg>` |
+| `@shipstatic/design/fonts/…` | Fraunces for the headlines, DM Mono for addresses, as woff2, with their licenses |
+
+## The look
 
 ```css
 @import "tailwindcss";
-@import "@shipstatic/tailwind";
+@import "@shipstatic/design";
 ```
 
 The roles use the names component kits read (`background`, `card`, `primary`, `secondary`, `muted`, `accent`,
@@ -25,11 +35,36 @@ colors and shadows are cleared: only the brand's draw.
 | `card`, `panel`, `drop` | A surface, one outlined by the pen, the drop zone |
 | `field` | A text field, a pill; on a text area, a card's corners |
 | `headline-hero`, `headline-page`, `headline-section` | A headline, by its slot |
-| `charlie`, `charge` (`on` while charging) | A Charlie you can rub, and its charge gauge |
+| `charlie` | The box of a Charlie drawn as an `<svg>` in the page |
+| `charge` (`on` while charging) | The charge gauge, under a Charlie you can rub |
 
 A site may read the roles and set `--pen-width` on its root (the outline, 2 px; 1.5 px in an app). The `--ship-*`
 variables are the file's own: never set one. Write each class whole, in a script too: Tailwind finds a class only by its
 complete name.
 
-Fonts are not included: a site serves Fraunces and DM Mono itself and declares their faces; this file names the
-families (`font-headline`, `font-sans`, `font-mono`).
+The file names the font families (`font-headline`, `font-sans`, `font-mono`); a site copies the fonts into its build and
+declares their faces.
+
+## Charlie
+
+Copy `sheep.js` and `charlie.js` into the site's build, and load them in this order:
+
+```html
+<canvas id="charlie" class="size-60 touch-pan-y"></canvas>
+<script src="/sheep.js" defer></script>
+<script src="/charlie.js" defer></script>
+```
+
+The page tells Charlie what happened, and Charlie decides how to show it:
+
+```js
+document.dispatchEvent(new CustomEvent('charlie', { detail: 'start' }));
+```
+
+The moments are listed at the top of `charlie.js`. Charlie moves on a budget: 30 drawings a second, and none while it is
+out of sight, in a hidden tab, or alone for 30 seconds.
+
+## License
+
+The stylesheet is MIT. Charlie and the icons are ShipStatic's own, all rights reserved. The fonts are under the SIL Open
+Font License. `LICENSE` has the terms.

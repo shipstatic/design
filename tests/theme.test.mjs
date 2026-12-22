@@ -23,12 +23,12 @@ let css;
 beforeAll(() => {
   site = mkdtempSync(join(tmpdir(), 'shipstatic-tailwind-'));
   mkdirSync(join(site, 'node_modules', '@shipstatic'), { recursive: true });
-  symlinkSync(ROOT, join(site, 'node_modules', '@shipstatic', 'tailwind'));
+  symlinkSync(ROOT, join(site, 'node_modules', '@shipstatic', 'design'));
   symlinkSync(join(ROOT, 'node_modules', 'tailwindcss'), join(site, 'node_modules', 'tailwindcss'));
   writeFileSync(join(site, 'page.html'), `<div class="${PAGE}"></div>`);
   writeFileSync(
     join(site, 'app.css'),
-    '@import "tailwindcss" source(none);\n@import "@shipstatic/tailwind";\n@source "./page.html";\n',
+    '@import "tailwindcss" source(none);\n@import "@shipstatic/design";\n@source "./page.html";\n',
   );
   execFileSync(
     join(ROOT, 'node_modules', '.bin', 'tailwindcss'),

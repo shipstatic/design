@@ -1,8 +1,8 @@
-/* @shipstatic/tailwind: ShipStatic's look for Tailwind CSS v4, as the brand defines it: its colors, faces and
+/* @shipstatic/design: ShipStatic's look for Tailwind CSS v4, as the brand defines it: its colors, faces and
    corners, the roles they play, and its pieces. A site imports it right after Tailwind and adds only its layout:
 
      @import "tailwindcss";
-     @import "@shipstatic/tailwind";
+     @import "@shipstatic/design";
 
    The file is Tailwind source, compiled by the site's own Tailwind, in this order:
 
@@ -24,7 +24,12 @@
    piece's input is set on the element by the script that draws it (--level on the charge gauge). Every other
    variable is this file's own and carries --ship-, as Tailwind's carry --tw-: a site never sets one.
 
-   A site serves the two fonts and declares their faces; this file names the families. */
+   A site serves the two fonts (fonts/, beside this file) and declares their faces; this file names the families. */
+
+/* -------- the classes the icons carry -------- */
+
+/* icons.js writes two of Tailwind's own classes, and Tailwind doesn't read an installed package for classes. */
+@source inline("shrink-0 animate-spin");
 
 /* -------- the dark variant -------- */
 
