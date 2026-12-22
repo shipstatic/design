@@ -133,6 +133,19 @@ jobs:
       # in the pipeline the lockfile cannot hold.
       - run: npm install -g npm@12.0.2
 
+      # The first release under this name only. A new package has no settings page until it
+      # exists, so its trusted publisher can be registered only after the first
+      # version is out; that version is published with a token kept in this
+      # environment's NPM_TOKEN secret. Without the secret this step writes
+      # nothing and npm uses OIDC. Delete this step once the trusted publisher
+      # is registered and the secret is deleted.
+      - name: The first release's token
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          [ -n "$NPM_TOKEN" ] || exit 0
+          printf '//registry.npmjs.org/:_authToken=${NPM_TOKEN}\n' > "$HOME/.npmrc"
+
 
       # No build step: the tarball holds the files the suite ran, as written.
       # `--access` and `--provenance` live in the package's own publishConfig for the same reason: the publish contract belongs to the package, not to
@@ -143,6 +156,8 @@ jobs:
       # with a token whenever one is present and attempts OIDC only in its
       # absence.
       - run: npm publish --tag "${{ needs.version.outputs.tag }}"
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   # The registry is the source of truth for "released", so the tag follows the
   # publish rather than preceding it: a failed publish leaves no tag claiming a
