@@ -559,7 +559,8 @@
 
 /* The charge gauge under it: drawn with the pen, a 2 px outline and a fill, as charged as Charlie is (--level, 0 to 1,
    set by the script that draws Charlie). It shows once the charge starts (on) and fades after the zap, in Charlie's
-   own timing; its room is kept, so nothing moves. */
+   own timing; its room is kept, so nothing moves. The fill is always whole and shown up to the level: the level changes
+   every frame, and a width that did would lay the whole page out each time. */
 @utility charge {
   --level: 0;
   width: 132px;
@@ -575,9 +576,8 @@
   }
   & > b {
     display: block;
-    width: calc(var(--level) * 100%);
     height: 100%;
-    border-radius: 9999px;
     background: var(--pen);
+    clip-path: inset(0 calc((1 - var(--level)) * 100%) 0 0 round 9999px);
   }
 }

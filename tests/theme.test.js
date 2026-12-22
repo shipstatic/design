@@ -261,6 +261,12 @@ describe('the pieces', () => {
     expect(rule('.charge')).toContain('background: var(--pen);');
   });
 
+  it('fill the charge gauge without laying the page out', () => {
+    const fill = rule('.charge').split('& > b {')[1];
+    expect(fill).toContain('clip-path: inset(0 calc((1 - var(--level)) * 100%) 0 0 round 9999px);');
+    expect(fill).not.toContain('width:');
+  });
+
   it('turn a label with the theme, through the file’s own variables', () => {
     expect(rule('.status-live')).toContain('background-color: var(--ship-live-bg);');
     expect(css).toMatch(/\n\s*\.dark \{[^}]*--ship-live-bg: var\(--color-live-900\);/);

@@ -1,6 +1,6 @@
 {
   "name": "@shipstatic/tailwind",
-  "version": "1.0.0-beta.3",
+  "version": "1.0.0-beta.4",
   "description": "ShipStatic's look for Tailwind CSS v4: the brand's colors, roles, faces and corners, and the classes for its buttons, labels, cards, panels, drop zone and fields.",
   "keywords": [
     "shipstatic",
