@@ -4,9 +4,9 @@ Claude Code instructions for this package.
 
 ## Package Identity
 
-`@shipstatic/design` is ShipStatic's design as files a site uses: the look, Charlie, the icons and the fonts, in one
-package with one version. The brand book decides; this package is the one home of what it decided, and no site keeps a
-copy in its repository: its build takes the files from here.
+`@shipstatic/design` is ShipStatic's design as files a site uses: the look, Charlie, the icons, the logo
+and the fonts, in one package with one version. The brand book decides; this package is the one home of what it decided,
+and no site keeps a copy in its repository: its build takes the files from here.
 
 | File | What it owns |
 |---|---|
@@ -14,7 +14,8 @@ copy in its repository: its build takes the files from here.
 | `sheep.js` | The character: its construction, expressions, states and moves, as SVG. It draws, and never touches a page |
 | `charlie.js` | Charlie on a page: the canvas, the pointer, the moments, and when to draw |
 | `icons.js`, `icons.d.ts` | The icon set and its types |
-| `fonts/` | The faces a site serves, with their licenses |
+| `fonts.css`, `fonts/` | The two fonts a site serves: their declarations, their files and their licenses |
+| `images/` | The logo, the favicons, the app icon and the link preview, as the brand book makes them |
 
 **Files as written, with no build step**: what is reviewed and tested is what ships. **It never ships React or any
 framework code**: the sites that use it run different frameworks and versions, and each owns its components.
@@ -23,8 +24,8 @@ framework code**: the sites that use it run different frameworks and versions, a
 and shares their names; Node and a bundler load `sheep.js` and `icons.js` by name. So the package is `commonjs`, and
 neither file uses `import` or `export`.
 
-**Three licenses, one `LICENSE`:** the stylesheet is MIT, Charlie and the icons are all rights reserved, the fonts are
-OFL. A new file goes under one of them there.
+**Three licenses, one `LICENSE`:** the stylesheet is MIT, Charlie, the logo and the icons are all rights
+reserved, the fonts are OFL. A new file goes under one of them there.
 
 **Maturity:** pre-release, on `beta`. **Branches:** `development` publishes prereleases to `beta`; a stable version
 publishes to `latest` from `main` only.
@@ -95,6 +96,13 @@ Five parts, in this order (the file's header lists them):
   disabled button is at half opacity; selected words are Ink on Coral; a checkbox, a radio and a slider take the
   action's color (`accent-color`); a text area grows with its words.
 
+## What belongs here
+
+**A file belongs here when more than one site shows it, or will.** What one page needs (its layout, its measure, a
+page's own animation) stays in that site; app code that isn't the look (copying, the theme switch, a check's loader)
+does too. `fonts.css` is apart from `index.css` because the brand book serves Fraunces whole, to show its axes, and
+declares it itself.
+
 ## Changing it
 
 A change to a value, a role, a piece, Charlie or an icon is a change to the brand first: the brand decides, then this file changes,
@@ -102,6 +110,7 @@ with its test. Never add a color, a shadow or a piece the brand hasn't decided.
 
 ## Tests
 
+`tests/files.test.mjs` holds the files beside the stylesheet to it: the families, Charlie's colors, the pictures.
 `tests/charlie.test.mjs` runs the two scripts on a page and counts Charlie's drawings; `tests/icons.test.mjs` loads the
 icons and the drawing by name.
 

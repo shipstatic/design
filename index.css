@@ -24,7 +24,7 @@
    piece's input is set on the element by the script that draws it (--level on the charge gauge). Every other
    variable is this file's own and carries --ship-, as Tailwind's carry --tw-: a site never sets one.
 
-   A site serves the two fonts (fonts/, beside this file) and declares their faces; this file names the families. */
+   This file names the font families; fonts.css, beside it, declares the two a site serves. */
 
 /* -------- the classes the icons carry -------- */
 

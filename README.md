@@ -1,7 +1,7 @@
 # @shipstatic/design
 
 ShipStatic's design in one package: the look for Tailwind CSS v4 (colors, roles, type and pieces), Charlie the sheep,
-the icons and the fonts. It is made for ShipStatic's own sites.
+the icons, the logo and the fonts. It is made for ShipStatic's own sites.
 
 ```bash
 pnpm add @shipstatic/design
@@ -13,13 +13,16 @@ pnpm add @shipstatic/design
 | `@shipstatic/design/sheep.js` | Charlie, drawn: every expression, state and move, as SVG |
 | `@shipstatic/design/charlie.js` | Charlie on a page: painted on a canvas, noticing you, resting when nobody is there |
 | `@shipstatic/design/icons.js` | The icons: `icon(id, px)` returns an `<svg>` |
-| `@shipstatic/design/fonts/…` | Fraunces for the headlines, DM Mono for addresses, as woff2, with their licenses |
+| `@shipstatic/design/fonts.css` | The two fonts, declared: Fraunces for the headlines, DM Mono for addresses |
+| `@shipstatic/design/fonts/…` | Their files, as woff2, with their licenses |
+| `@shipstatic/design/images/…` | The logo, the favicons, the app icon and the link preview |
 
 ## The look
 
 ```css
 @import "tailwindcss";
 @import "@shipstatic/design";
+@import "@shipstatic/design/fonts.css";
 ```
 
 The roles use the names component kits read (`background`, `card`, `primary`, `secondary`, `muted`, `accent`,
@@ -42,8 +45,8 @@ A site may read the roles and set `--pen-width` on its root (the outline, 2 px; 
 variables are the file's own: never set one. Write each class whole, in a script too: Tailwind finds a class only by its
 complete name.
 
-The file names the font families (`font-headline`, `font-sans`, `font-mono`); a site copies the fonts into its build and
-declares their faces.
+The families are `font-headline`, `font-sans` and `font-mono`. A bundler such as Vite finds the font files by itself; a
+site built with Tailwind's CLI copies `fonts/` beside its compiled stylesheet.
 
 ## Charlie
 
@@ -66,5 +69,5 @@ out of sight, in a hidden tab, or alone for 30 seconds.
 
 ## License
 
-The stylesheet is MIT. Charlie and the icons are ShipStatic's own, all rights reserved. The fonts are under the SIL Open
+The stylesheet is MIT. Charlie, the logo and the icons are ShipStatic's own, all rights reserved. The fonts are under the SIL Open
 Font License. `LICENSE` has the terms.

@@ -1,7 +1,7 @@
 {
   "name": "@shipstatic/design",
-  "version": "1.0.0-beta.6",
-  "description": "ShipStatic's design in one package: the look for Tailwind CSS v4 (colors, roles, type and pieces), Charlie the sheep, the icons and the fonts.",
+  "version": "1.0.0-beta.7",
+  "description": "ShipStatic's design in one package: the look for Tailwind CSS v4 (colors, roles, type and pieces), Charlie the sheep, the icons, the logo and the fonts.",
   "keywords": [
     "shipstatic",
     "design",
@@ -34,15 +34,19 @@
       "default": "./icons.js"
     },
     "./fonts/*": "./fonts/*",
+    "./fonts.css": "./fonts.css",
+    "./images/*": "./images/*",
     "./package.json": "./package.json"
   },
   "files": [
     "index.css",
+    "fonts.css",
+    "fonts",
+    "images",
     "sheep.js",
     "charlie.js",
     "icons.js",
     "icons.d.ts",
-    "fonts",
     "README.md"
   ],
   "sideEffects": [

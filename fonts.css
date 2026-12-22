@@ -1,0 +1,40 @@
+/* The two fonts a site serves, for the families index.css names. A site imports this file after it:
+
+     @import "@shipstatic/design";
+     @import "@shipstatic/design/fonts.css";
+
+   Each address is relative, so a bundler (Vite) finds the files by itself; a site built by Tailwind's own CLI copies
+   fonts/ beside its compiled stylesheet. */
+
+/* Fraunces fixed at the headlines' settings: weight 400, SOFT 100, WONK 0, Latin only. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("./fonts/Fraunces-Headline.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Until Fraunces arrives, a headline shows in Georgia resized to its measurements, so its lines stay where they are.
+   The numbers belong to the font file: the script that writes one prints the other. */
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Georgia");
+  size-adjust: 104.96%;
+  ascent-override: 93.17%;
+  descent-override: 24.29%;
+  line-gap-override: 0%;
+}
+
+/* DM Mono: links and the command line. 400 on light grounds, 500 on Ink. */
+@font-face {
+  font-family: "DM Mono";
+  src: url("./fonts/DMMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Mono";
+  src: url("./fonts/DMMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
