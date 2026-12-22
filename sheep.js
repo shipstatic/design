@@ -94,7 +94,8 @@ function woolPath({ sL = 0, frizz = 0, tremble = 0, t = 0, feet = null, dir = 1 
     const [x, y] = P(r, th), [dx, dy] = feet ? hemShift(th, feet, dir) : [0, 0];
     pts.push([x + dx, y + dy]);
   }
-  return `<path d="${pathOf(pts)}" fill="${W}" stroke="${INK}" stroke-width="${LINE}" stroke-linejoin="round"/>`;
+  // Safari strokes a path this long in pieces: round ends close the seams between them, and change nothing elsewhere.
+  return `<path d="${pathOf(pts)}" fill="${W}" stroke="${INK}" stroke-width="${LINE}" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 const REST_WOOL = woolPath();
 function zig(th, r0, flip, sc = 0.8) {

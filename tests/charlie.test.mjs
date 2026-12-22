@@ -3,6 +3,7 @@
 // the screen and costs battery, so it is counted here. How Charlie looks is the brand's (sheep.js), not tested here.
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import sheep from '../sheep.js';
 
 const script = ['sheep', 'charlie'].map((name) => readFileSync(`${name}.js`, 'utf8')).join('\n');
 
@@ -119,4 +120,9 @@ it('draws once for each moment with reduced motion', () => {
   tell('start');
   expect(drawings).toHaveLength(2);
   expect(drawingsIn(60)).toBe(0);
+});
+
+it('the wool is closed in Safari too: it strokes a long path in pieces, and round ends close the seams', () => {
+  for (const wool of [sheep.woolPath(), sheep.woolPath({ sL: 1, frizz: 1, t: 1 })])
+    expect(wool).toContain('stroke-linecap="round"');
 });
