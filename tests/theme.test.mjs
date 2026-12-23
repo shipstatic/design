@@ -58,6 +58,14 @@ const rule = (selector) => {
 // The layer a compiled rule sits in: the nearest `@layer` block opened before it.
 const layerOf = (at) => css.slice(css.lastIndexOf('@layer ', at)).match(/^@layer (\w+)/)[1];
 
+describe('what the browser is told', () => {
+  // Without it, Chrome on Android darkens a light page by itself: white words on Coral, and Charlie's line gone.
+  it('is one theme and only that, on every ground', () => {
+    expect(css).toMatch(/:root, \.ground-coral \{\s*color-scheme: only light;/);
+    expect(css).toMatch(/\n\s*\.dark \{\s*color-scheme: only dark;/);
+  });
+});
+
 describe('the palette', () => {
   it('holds the brand colors at their values', () => {
     expect(css).toContain('--color-coral: #ff7f6b;');

@@ -149,9 +149,10 @@
   /* Light, on Wool: Wool carries the space, White the cards, and Ink does the rest: the words, the action and the pen.
      The secondary is the hairline, in both themes, and a hover moves as far in both. A card takes back the link and
      the small words a Coral ground changes (the --ship-*-in-card values). A Coral ground keeps all of these in both
-     themes. */
+     themes. The browser is told which it is, and only that: one that darkens pages by itself leaves ours alone. */
   :root,
   .ground-coral {
+    color-scheme: only light;
     --background: var(--color-wool);
     --foreground: var(--color-ink);
     --card: var(--color-white);
@@ -188,6 +189,7 @@
      links and the pen), a card is a step lighter than the ground, the Tint and the labels are thinned toward Ink, and
      an address is DM Mono at 500, which holds its strokes on a dark ground. */
   .dark {
+    color-scheme: only dark;
     --background: var(--color-ink);
     --foreground: var(--color-wool);
     --card: var(--color-ink-800);

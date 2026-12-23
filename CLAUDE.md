@@ -68,6 +68,8 @@ Five parts, in this order (the file's header lists them):
 - **A piece's states and children nest inside it** (`&:focus`, `&.on`, `& > b`), as in Tailwind's own packages, so
   the file has no components layer. A site's Tailwind finds a piece only by its whole name, so a script that writes
   one writes the name whole, as Tailwind's docs require.
+- **Each ground tells the browser its theme, and only that** (`color-scheme: only light`, `only dark`), so a browser that
+  darkens pages by itself leaves the colors alone, and its scrollbars match. A site never sets it again.
 - **A Coral ground resets the roles to light,** so role classes are right inside one; `dark:` is for the rare color
   outside the roles, and never used on Coral.
 - **The file names the classes the icons carry** (`@source inline`): Tailwind doesn't read an installed package, so
