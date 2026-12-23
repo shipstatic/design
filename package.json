@@ -1,6 +1,6 @@
 {
   "name": "@shipstatic/design",
-  "version": "1.0.0-beta.12",
+  "version": "1.0.0-beta.13",
   "description": "ShipStatic's design in one package: the look for Tailwind CSS v4 (colors, roles, type and pieces), Charlie the sheep, the icons, the logo and the fonts.",
   "keywords": [
     "shipstatic",
