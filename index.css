@@ -470,8 +470,8 @@
 /* -------- the pieces: long words -------- */
 
 /* A page of words written in Markdown (the legal pages, the docs): the colors of the typography plugin's `prose`, as
-   roles, so one class reads right on every ground and in both themes. The site adds the plugin
-   (@plugin "@tailwindcss/typography"), which owns the sizes and the spacing. */
+   roles, so one class reads right on every ground and in both themes, and a link in them is `link`. The site adds the
+   plugin (@plugin "@tailwindcss/typography"), which owns the sizes and the spacing. */
 @utility prose {
   --tw-prose-body: var(--foreground);
   --tw-prose-headings: var(--foreground);
@@ -487,6 +487,10 @@
   --tw-prose-pre-bg: var(--card);
   --tw-prose-th-borders: var(--border);
   --tw-prose-td-borders: var(--border);
+  & a:not([class]) {
+    @apply link;
+    font-weight: inherit;
+  }
 }
 
 /* -------- the pieces: surfaces -------- */

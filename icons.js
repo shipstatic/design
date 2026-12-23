@@ -6,7 +6,7 @@
 //   icon(id, px)     the icon as an <svg>, px wide, in the text color around it (currentColor), with the line weight
 //                    for its size: 2.5 units at 16 px, 2.25 at 20, 2 at 24, 1.75 at 32 and up. Its classes are
 //                    Tailwind's own, written whole so a site's Tailwind finds them: shrink-0 holds its size in a
-//                    row, and animate-spin turns the loader
+//                    row, and animate-spin turns the loader. A site's own classes come third, and join them
 //   ICONS            every icon: { name, replaces, group, d (its SVG elements), spin (the loader turns) }
 //   ICON_STROKE(px)  the line weight, in grid units, at a size
 //
@@ -92,9 +92,9 @@ const ICONS = {
 };
 
 const STROKE = (px) => px <= 16 ? 2.5 : px <= 20 ? 2.25 : px <= 24 ? 2 : 1.75;
-function icon(id, px = 24) {
+function icon(id, px = 24, classes = '') {
   const I = ICONS[id];
-  return `<svg class="${I.spin ? 'shrink-0 animate-spin' : 'shrink-0'}" width="${px}" height="${px}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${STROKE(px)}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I.d.join('')}</svg>`;
+  return `<svg class="${['shrink-0', I.spin && 'animate-spin', classes].filter(Boolean).join(' ')}" width="${px}" height="${px}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${STROKE(px)}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I.d.join('')}</svg>`;
 }
 return { ICONS, icon, ICON_STROKE: STROKE };
 })();

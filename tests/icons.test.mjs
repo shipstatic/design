@@ -14,6 +14,12 @@ it('draws every icon in the color of the words around it, and holds its size in 
   }
 });
 
+it("joins a site's classes to the icon's own", () => {
+  expect(icon('copy', 16, 'mt-px hidden')).toMatch(/^<svg class="shrink-0 mt-px hidden" /);
+  expect(icon('loader', 16, 'mt-px')).toMatch(/^<svg class="shrink-0 animate-spin mt-px" /);
+  expect(icon('copy', 16)).toMatch(/^<svg class="shrink-0" /);
+});
+
 it('has every class its icons carry named in the stylesheet, where a site finds it', () => {
   const carried = new Set(
     Object.keys(ICONS).flatMap((id) =>

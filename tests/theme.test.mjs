@@ -339,6 +339,13 @@ describe('long words', () => {
     expect(prose).toContain('--tw-prose-pre-bg: var(--card);');
     expect(prose).not.toContain('var(--color-');
   });
+
+  it('set a link as every other link, and leave one with a look of its own alone', () => {
+    const link = rule('.prose').replace(/\s+/g, ' ').split('& a:not([class]) {')[1];
+    expect(link).toContain('color: var(--link); text-decoration-line: underline;');
+    expect(link).toContain('text-underline-offset: 3px;');
+    expect(link).toContain('font-weight: inherit;');
+  });
 });
 
 describe('dark:', () => {
