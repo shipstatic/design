@@ -360,6 +360,10 @@ describe('a doc', () => {
       expect(rule(`.prose-doc ${piece}`)).toContain('background-color: var(--card);');
   });
 
+  it('breaks a long address, rather than widening the page', () => {
+    expect(css).toMatch(/\.prose-doc \{\s*overflow-wrap: break-word;/);
+  });
+
   it('draws code inside a quote on the ground again', () => {
     expect(rule('.prose-doc blockquote').replace(/\s+/g, ' ')).toContain(
       '& .code { background-color: var(--background);',

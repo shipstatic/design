@@ -1,6 +1,6 @@
 {
   "name": "@shipstatic/design",
-  "version": "1.0.0-beta.17",
+  "version": "1.0.0-beta.18",
   "description": "ShipStatic's design in one package: the look for Tailwind CSS v4 (colors, roles, type and pieces), Charlie the sheep, the icons, the logo and the fonts.",
   "keywords": [
     "shipstatic",
@@ -75,10 +75,10 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.5",
-    "@tailwindcss/cli": "4.3.3",
+    "@tailwindcss/cli": "4.3.5",
     "jsdom": "^30.0.0",
     "publint": "^0.3.25",
-    "tailwindcss": "4.3.3",
+    "tailwindcss": "4.3.5",
     "vitest": "^4.1.12"
   }
 }

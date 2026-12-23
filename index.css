@@ -497,6 +497,8 @@
    code, tables and quotes as cards. The site's Markdown writes three classes for it: `.code` around a <pre> and its
    copy button, `.table-card` around a <table>, `.anchor` on a heading's link to itself. */
 @utility prose-doc {
+  /* A long address breaks on a phone, rather than widening the page. */
+  overflow-wrap: break-word;
   & h2 {
     @apply headline-section;
     margin: 3.5rem 0 0.875rem;
@@ -528,7 +530,6 @@
     font-family: var(--font-mono);
     font-size: 0.92em;
     font-weight: var(--ship-address-weight);
-    overflow-wrap: break-word;
     &::before,
     &::after {
       content: none;
