@@ -1,27 +1,26 @@
 // ============================================================
 // sheep.js • the ShipStatic sheep
 // The one definition of the character: its construction (wool, body, head, eyes), how it moves, its expressions, its
-// states and the way it notices you. Everything here draws; nothing here writes words or touches the page, so the
-// character sheets, the brand pages, the logo and the favicon all draw the same sheep.
+// states and the way it notices you. Everything here draws; nothing here writes words or touches the page, so a page
+// (charlie.js), the logo (logo.js) and the brand's own drawings all draw the same sheep.
 //
 // Two sizes, one sheep. The large sheep has pupils; the small sheep has solid eyes, because under 160 px a pupil is
 // a speck. Everything else is identical, so the two can swap at any moment. Every drawing takes the size it is drawn
-// at: sizeFor(px) applies the 160 px line. A page sets the size it uses when none is given (large if it says nothing):
-//   <script>var SHEEP_SIZE = 'small';</script><script src="sheep.js"></script>
+// at, and is large when none is given: sizeFor(px) applies the 160 px line.
 //
-// What a page uses, each returning SVG contents for the frame: viewBox -FRAME -FRAME 2×FRAME 2×FRAME (-65 -65 130 130):
+//   import { sheep, sizeFor, STATES } from '@shipstatic/design/sheep.js';
+//
+// Each returns SVG contents for the frame: viewBox -FRAME -FRAME 2×FRAME 2×FRAME (-65 -65 130 130):
 //   sheep(id, o, size)          one frame, from a description of the body, wool and head (rest if o is empty)
 //   perform(id, t, act, size)   an act at time t: the rig adds the overlap, the weight and the springs
 //   STATES[i].draw(t, id, size), publish(t, id, size), and with demoSource or pointerSource(): noticeAct(source) (it
 //   notices you), chargeAct(source) (you can rub it), rubAct(source) (both); chargeOf(source, t) for a charge gauge
 //   X (the expressions), and the construction constants for diagrams
-//   logoMark(id, attrs)         the logo's sheep: the small sheep at rest, as an <svg> in the tightest square around it
 // id keeps the mask and clip ids unique on the page.
 // ============================================================
 const SIZE_LINE = 160;
 const sizeFor = (px) => (px >= SIZE_LINE ? 'large' : 'small');
-const PAGE_SIZE = globalThis.SHEEP_SIZE === 'small' ? 'small' : 'large';
-let PUPILS = PAGE_SIZE === 'large';   // the size being drawn right now
+let PUPILS = true;   // the size being drawn right now
 function sized(size, draw) {
   if (!size) return draw();
   const was = PUPILS; PUPILS = size !== 'small';
@@ -825,21 +824,20 @@ function pointerSource() {
 }
 
 // ============================================================
-// THE LOGO MARK: the small sheep at rest, in the tightest square around its wool (the outline included), centered on
-// the wool's real edges. The logo, the favicon and every lockup use this one drawing at every size: it never takes a
-// state and never gets pupils.
+// WHAT IT GIVES
 // ============================================================
-const LOGO_BOX = (() => {
-  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-  for (let k = 0; k < 3600; k++) {
-    const th = (k / 3600) * TAU, [x, y] = P(woolR(th, 0), th);
-    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
-  }
-  const half = Math.max(x1 - x0, y1 - y0) / 2 + LINE / 2 + 0.1;
-  return { x: (x0 + x1) / 2 - half, y: (y0 + y1) / 2 - half, size: 2 * half };
-})();
-const logoMark = (id, attrs = '') =>
-  `<svg viewBox="${f2(LOGO_BOX.x)} ${f2(LOGO_BOX.y)} ${f2(LOGO_BOX.size)} ${f2(LOGO_BOX.size)}" ${attrs}>${sheep(id, {}, 'small')}</svg>`;
-
-// In Node (scripts/build.js), the same sheep as a module.
-if (typeof module === 'object') module.exports = { sizeFor, sheep, perform, head, woolR, woolPath, STATES, X, P, TAU, LINE, INK, W, CORAL, f2, FRAME, LOGO_BOX, logoMark };
+export {
+  // Charlie, drawn
+  FRAME, perform, publish, sheep, sized, sizeFor, STATES, X,
+  // What Charlie does, and whose hand it feels
+  attention, chargeAct, chargeOf, demoSource, noticeAct, pointerSource, publishAct, rubAct, walkAct,
+  // Its colors and its line
+  CORAL, INK, LINE, W,
+  // Its parts, for a drawing of how it is made
+  EAR_AT, EARS, EYES, foot, GROUND, head, HEAD_BASE, HEAD_PIVOT, HS, PUP, REST_WOOL, spark, woolPath, woolR, zig,
+  // Its timings and movements, for the film
+  arrive, blink, blinkAt, BREATH, CH_END, CH_START, CRACK, crackles, ease, firstSpark, glance, PERIOD, PLEASED, pulse,
+  slowBlinkAt, turned, WALK,
+  // Its arithmetic
+  clamp, f2, frac, hash, lerp, P, PI, smooth, TAU,
+};

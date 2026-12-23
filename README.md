@@ -12,10 +12,13 @@ pnpm add @shipstatic/design
 | `@shipstatic/design` | The look, one stylesheet for Tailwind CSS v4 |
 | `@shipstatic/design/sheep.js` | Charlie, drawn: every expression, state and move, as SVG |
 | `@shipstatic/design/charlie.js` | Charlie on a page: painted on a canvas, noticing you, resting when nobody is there |
+| `@shipstatic/design/logo.js` | The logo, drawn: the word and the sheep, at any height and in any of its colors |
 | `@shipstatic/design/icons.js` | The icons: `icon(id, px)` returns an `<svg>` |
 | `@shipstatic/design/fonts.css` | The two fonts, declared: Fraunces for the headlines, DM Mono for addresses |
 | `@shipstatic/design/fonts/…` | Their files, as woff2, with their licenses |
-| `@shipstatic/design/images/…` | The logo, the favicons, the app icon and the link preview |
+| `@shipstatic/design/public/…` | The files every site serves as they are: the favicons, the app icon, the logo and the link preview |
+
+The scripts are standard JavaScript modules: `import` the names you need, and a bundler leaves out the rest.
 
 ## The look
 
@@ -24,6 +27,8 @@ pnpm add @shipstatic/design
 @import "@shipstatic/design";
 @import "@shipstatic/design/fonts.css";
 ```
+
+It brings Tailwind's typography plugin with it.
 
 The roles use the names component kits read (`background`, `card`, `primary`, `secondary`, `muted`, `accent`,
 `destructive`, `border`, `input`, `ring`), so a kit built on them takes the look from this import alone. Tailwind's own
@@ -34,13 +39,11 @@ colors and shadows are cleared: only the brand's draw.
 | `ground-wool`, `ground-coral`, `dark` | A band and the roles inside it: Wool, Coral, Ink |
 | `btn` with `btn-primary` or `btn-secondary`, `btn-sm`, `btn-icon` | A pill button, 48 px or 36 px |
 | `link`, `address`, `address-hero` | A link in a sentence, an address, the link as the hero |
-| `prose` | A page of words written in Markdown: the typography plugin's `prose`, in the roles, with our link |
-| `prose` with `prose-doc` | A long page people look things up in: its headings, and code, tables and quotes as cards |
+| `prose` | A long page written in Markdown: the typography plugin's `prose` in the roles, with our headings and link, and code, tables and quotes as cards |
 | `status` with `status-live`, `status-pending`, `status-failed`, `status-offline` | A status label |
 | `card`, `panel`, `drop` | A surface, one outlined by the pen, the drop zone |
 | `field` | A text field, a pill; on a text area, a card's corners |
 | `headline-hero`, `headline-page`, `headline-section` | A headline, by its slot |
-| `charlie` | The box of a Charlie drawn as an `<svg>` in the page |
 | `charge` (`on` while charging) | The charge gauge, under a Charlie you can rub |
 
 A site may read the roles and set `--pen-width` on its root (the outline, 2 px; 1.5 px in an app). The `--ship-*`
@@ -50,14 +53,22 @@ complete name.
 The families are `font-headline`, `font-sans` and `font-mono`. A bundler such as Vite finds the font files by itself; a
 site built with Tailwind's CLI copies `fonts/` beside its compiled stylesheet.
 
+## The files a site serves
+
+`public/` is laid out as a site serves it, so a build copies the whole folder to the site's root: `/favicon.ico`,
+`/favicon.svg`, `/apple-touch-icon.png`, `/logo.svg`, `/logo.png`, `/share.png` and `/assets/img/shipstatic-small.svg`
+(with `-white` and `-wool`).
+
 ## Charlie
 
-Copy `sheep.js` and `charlie.js` into the site's build, and load them in this order:
+A canvas says where Charlie stands, and one import puts Charlie there:
 
 ```html
 <canvas id="charlie" class="size-60 touch-pan-y"></canvas>
-<script src="/sheep.js" defer></script>
-<script src="/charlie.js" defer></script>
+```
+
+```js
+import '@shipstatic/design/charlie.js';
 ```
 
 The page tells Charlie what happened, and Charlie decides how to show it:

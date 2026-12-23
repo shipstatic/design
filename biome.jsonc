@@ -12,8 +12,8 @@
   "files": {
     "ignoreUnknown": true,
     // SVGs are image assets, not markup to lint.
-    // Deviation: the two drawing sources keep the hand layout their tables and curves are read in.
-    "includes": ["**", "!**/*.svg", "!sheep.js", "!icons.js"]
+    // Deviation: the three drawing sources keep the hand layout their tables and curves are read in.
+    "includes": ["**", "!**/*.svg", "!sheep.js", "!logo.js", "!icons.js"]
   },
   "formatter": {
     "enabled": true,

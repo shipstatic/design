@@ -1,18 +1,15 @@
 // @vitest-environment jsdom
 // Charlie's budget (charlie.js): when it draws, and when it doesn't. A drawing too many looks the same on
 // the screen and costs battery, so it is counted here. How Charlie looks is the brand's (sheep.js), not tested here.
-import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import sheep from '../sheep.js';
-
-const script = ['sheep', 'charlie'].map((name) => readFileSync(`${name}.js`, 'utf8')).join('\n');
+import { woolPath } from '../sheep.js';
 
 let drawings;
 let top; // where Charlie's canvas is, from the top of the window
 let paints;
 
-// The two scripts as the page runs them, on a page with Charlie's canvas. A picture is ready at once.
-const load = ({ reducedMotion = false } = {}) => {
+// The script as a page loads it, on a page with Charlie's canvas. A picture is ready at once.
+const load = async ({ reducedMotion = false } = {}) => {
   // This Charlie's own list: one from an earlier test still listens to the page.
   const own = [];
   drawings = own;
@@ -24,7 +21,10 @@ const load = ({ reducedMotion = false } = {}) => {
       this.onload();
     }
   }
-  new Function('Image', 'matchMedia', script)(Picture, () => ({ matches: reducedMotion }));
+  vi.stubGlobal('Image', Picture);
+  vi.stubGlobal('matchMedia', () => ({ matches: reducedMotion }));
+  vi.resetModules();
+  await import('../charlie.js');
 };
 
 /** How many drawings Charlie makes while this many seconds go by. */
@@ -51,28 +51,31 @@ beforeEach(() => {
     height: 240,
   });
 });
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 
 const aBudget = (count) => {
   expect(count).toBeGreaterThan(25);
   expect(count).toBeLessThanOrEqual(32);
 };
 
-it('draws about 30 times a second, and paints every drawing', () => {
-  load();
+it('draws about 30 times a second, and paints every drawing', async () => {
+  await load();
   aBudget(drawingsIn(1));
   expect(paints).toHaveBeenCalledTimes(drawings.length);
 });
 
-it('never puts its drawing in the page', () => {
-  load();
+it('never puts its drawing in the page', async () => {
+  await load();
   drawingsIn(1);
   expect(drawings[0]).toContain('<svg');
   expect(document.querySelector('svg')).toBeNull();
 });
 
-it('draws nothing while it is scrolled out of sight', () => {
-  load();
+it('draws nothing while it is scrolled out of sight', async () => {
+  await load();
   drawingsIn(1);
   top = -241;
   expect(drawingsIn(5)).toBe(0);
@@ -85,8 +88,8 @@ it('draws nothing while it is scrolled out of sight', () => {
 
 it.each(['pointermove', 'pointerdown', 'keydown', 'scroll'])(
   'holds still after 30 seconds alone, until a %s',
-  (sign) => {
-    load();
+  async (sign) => {
+    await load();
     aBudget(drawingsIn(29) / 29);
     drawingsIn(2);
     expect(drawingsIn(60)).toBe(0);
@@ -95,16 +98,16 @@ it.each(['pointermove', 'pointerdown', 'keydown', 'scroll'])(
   },
 );
 
-it('holds still with a hand left on a picker', () => {
-  load();
+it('holds still with a hand left on a picker', async () => {
+  await load();
   document.querySelector('button').focus();
   tell('aim');
   drawingsIn(31);
   expect(drawingsIn(60)).toBe(0);
 });
 
-it('moves through an upload however long it takes, and rests after it', () => {
-  load();
+it('moves through an upload however long it takes, and rests after it', async () => {
+  await load();
   tell('start');
   drawingsIn(120);
   aBudget(drawingsIn(1));
@@ -114,8 +117,8 @@ it('moves through an upload however long it takes, and rests after it', () => {
   expect(drawingsIn(60)).toBe(0);
 });
 
-it('draws once for each moment with reduced motion', () => {
-  load({ reducedMotion: true });
+it('draws once for each moment with reduced motion', async () => {
+  await load({ reducedMotion: true });
   expect(drawings).toHaveLength(1);
   tell('start');
   expect(drawings).toHaveLength(2);
@@ -123,6 +126,6 @@ it('draws once for each moment with reduced motion', () => {
 });
 
 it('the wool is closed in Safari too: it strokes a long path in pieces, and round ends close the seams', () => {
-  for (const wool of [sheep.woolPath(), sheep.woolPath({ sL: 1, frizz: 1, t: 1 })])
+  for (const wool of [woolPath(), woolPath({ sL: 1, frizz: 1, t: 1 })])
     expect(wool).toContain('stroke-linecap="round"');
 });

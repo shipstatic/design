@@ -1,6 +1,6 @@
 {
   "name": "@shipstatic/design",
-  "version": "1.0.0-beta.18",
+  "version": "1.0.0-beta.19",
   "description": "ShipStatic's design in one package: the look for Tailwind CSS v4 (colors, roles, type and pieces), Charlie the sheep, the icons, the logo and the fonts.",
   "keywords": [
     "shipstatic",
@@ -20,38 +20,38 @@
   },
   "license": "SEE LICENSE IN LICENSE",
   "author": "ShipStatic",
-  "type": "commonjs",
+  "type": "module",
   "style": "./index.css",
   "exports": {
     ".": {
       "style": "./index.css",
       "default": "./index.css"
     },
+    "./fonts.css": "./fonts.css",
+    "./fonts/*": "./fonts/*",
     "./sheep.js": "./sheep.js",
     "./charlie.js": "./charlie.js",
+    "./logo.js": "./logo.js",
     "./icons.js": {
       "types": "./icons.d.ts",
       "default": "./icons.js"
     },
-    "./fonts/*": "./fonts/*",
-    "./fonts.css": "./fonts.css",
-    "./images/*": "./images/*",
+    "./public/*": "./public/*",
     "./package.json": "./package.json"
   },
   "files": [
     "index.css",
     "fonts.css",
     "fonts",
-    "images",
     "sheep.js",
     "charlie.js",
+    "logo.js",
     "icons.js",
     "icons.d.ts",
-    "README.md"
+    "public"
   ],
   "sideEffects": [
     "*.css",
-    "./sheep.js",
     "./charlie.js"
   ],
   "publishConfig": {
@@ -65,10 +65,14 @@
   "scripts": {
     "test": "vitest",
     "test:ci": "vitest --run",
+    "draw": "node scripts/draw.js",
     "check:package": "publint",
     "prepare": "git config core.hooksPath scripts/githooks",
     "lint": "biome check .",
     "format": "biome format --write ."
+  },
+  "dependencies": {
+    "@tailwindcss/typography": "^0.5.20"
   },
   "peerDependencies": {
     "tailwindcss": "^4.3.3"

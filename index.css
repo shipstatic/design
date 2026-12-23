@@ -469,9 +469,16 @@
 
 /* -------- the pieces: long words -------- */
 
-/* A page of words written in Markdown (the legal pages, the docs): the colors of the typography plugin's `prose`, as
-   roles, so one class reads right on every ground and in both themes, and a link in them is `link`. The site adds the
-   plugin (@plugin "@tailwindcss/typography"), which owns the sizes and the spacing. */
+/* A long page of words written in Markdown (the docs, the legal pages, the brand book), in one class. The typography
+   plugin owns the sizes and the spacing. The first block turns its colors into roles, so a page reads right on every
+   ground and in both themes, and a link in it is `link`. The second adds what people look things up by: the headings,
+   and code, tables and quotes as cards. A site's Markdown writes three classes for it: `.code` around a <pre> and its
+   copy button, `.table-card` around a <table>, `.anchor` on a heading's link to itself.
+
+   They stay two blocks: Tailwind writes the one that sets more first, so a single block would come before the plugin's
+   own `prose`, and lose its colors to it. */
+@plugin "@tailwindcss/typography";
+
 @utility prose {
   --tw-prose-body: var(--foreground);
   --tw-prose-headings: var(--foreground);
@@ -493,10 +500,7 @@
   }
 }
 
-/* Beside `prose`, a doc: a long page people look things up in (the docs, the brand book). It adds the headings, and
-   code, tables and quotes as cards. The site's Markdown writes three classes for it: `.code` around a <pre> and its
-   copy button, `.table-card` around a <table>, `.anchor` on a heading's link to itself. */
-@utility prose-doc {
+@utility prose {
   /* A long address breaks on a phone, rather than widening the page. */
   overflow-wrap: break-word;
   & h2 {
@@ -729,18 +733,7 @@
 
 /* -------- the pieces: Charlie -------- */
 
-/* The Charlie you can rub: a finger rubs sideways and the page still scrolls. */
-@utility charlie {
-  & svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    touch-action: pan-y;
-  }
-}
-
-/* The charge gauge under it: drawn with the pen, a 2 px outline and a fill, as charged as Charlie is (--level, 0 to 1,
+/* The charge gauge, under a Charlie you can rub: drawn with the pen, a 2 px outline and a fill, as charged as Charlie is (--level, 0 to 1,
    set by the script that draws Charlie). It shows once the charge starts (on) and fades after the zap, in Charlie's
    own timing; its room is kept, so nothing moves. The fill is always whole and shown up to the level: the level changes
    every frame, and a width that did would lay the whole page out each time. */

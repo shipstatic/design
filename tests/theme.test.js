@@ -14,7 +14,7 @@ const PAGE = [
   'rounded-md rounded-xl font-headline font-mono dark:bg-ink',
   'btn btn-sm btn-primary btn-secondary card panel drop field status status-live link address address-hero',
   'headline-page headline-section bg-tint bg-ink-200 bg-coral-100',
-  'charge prose prose-doc',
+  'charge prose',
 ].join(' ');
 
 let site;
@@ -194,7 +194,6 @@ describe('the pieces', () => {
     expect(rule('.charge')).toContain('&.on {');
     expect(rule('.charge')).toContain('& > b {');
     expect(layerOf(css.indexOf('.charge {'))).toBe('utilities');
-    expect(rule('.charlie')).toBeNull();
   });
 
   it('leave to Tailwind what its base already does', () => {
@@ -332,50 +331,57 @@ describe('the variables', () => {
 });
 
 describe('long words', () => {
+  // The compiled `prose`, in order: the typography plugin's, which this package brings, and the file's own two blocks.
+  const proses = () => [...css.matchAll(/^ {2}\.prose \{\n([\s\S]*?)^ {2}\}/gm)].map((m) => m[1]);
+  const colors = () => proses().findLast((prose) => prose.includes('--tw-prose-body:'));
+  const doc = () => proses().find((prose) => prose.includes('& .table-card {'));
+  const piece = (selector) => {
+    const at = doc().indexOf(`& ${selector} {`);
+    return at < 0 ? null : doc().slice(at, doc().indexOf('\n    }', at)).replace(/\s+/g, ' ');
+  };
+
+  it('bring the typography plugin, and win over its colors', () => {
+    expect(css).toContain('color: var(--tw-prose-body);');
+    expect(css.match(/--tw-prose-body: [^;]+;/g).at(-1)).toBe(
+      '--tw-prose-body: var(--foreground);',
+    );
+    expect(css).toContain('--tw-prose-kbd:');
+  });
+
   it('take every color from a role, so one class reads right in both themes', () => {
-    const prose = rule('.prose');
-    expect(prose).toContain('--tw-prose-body: var(--foreground);');
-    expect(prose).toContain('--tw-prose-links: var(--link);');
-    expect(prose).toContain('--tw-prose-pre-bg: var(--card);');
-    expect(prose).not.toContain('var(--color-');
+    expect(colors()).toContain('--tw-prose-body: var(--foreground);');
+    expect(colors()).toContain('--tw-prose-links: var(--link);');
+    expect(colors()).toContain('--tw-prose-pre-bg: var(--card);');
+    expect(colors()).not.toContain('var(--color-');
   });
 
   it('set a link as every other link, and leave one with a look of its own alone', () => {
-    const link = rule('.prose').replace(/\s+/g, ' ').split('& a:not([class]) {')[1];
+    const link = colors().replace(/\s+/g, ' ').split('& a:not([class]) {')[1];
     expect(link).toContain('color: var(--link); text-decoration-line: underline;');
     expect(link).toContain('text-underline-offset: 3px;');
     expect(link).toContain('font-weight: inherit;');
   });
-});
 
-describe('a doc', () => {
-  // A piece of `prose-doc`, as compiled: nested in its rule.
-  const piece = (selector) => {
-    const doc = rule('.prose-doc');
-    const at = doc.indexOf(`& ${selector} {`);
-    return at < 0 ? null : doc.slice(at, doc.indexOf('\n    }', at)).replace(/\s+/g, ' ');
-  };
-
-  it('sets a section as a headline, and what is under it in the system font at 16 px', () => {
+  it('set a section as a headline, and what is under it in the system font at 16 px', () => {
     expect(piece('h2')).toContain('font-family: var(--font-headline);');
     expect(piece('h3')).toContain('font-size: 1rem;');
     expect(piece('h3')).not.toContain('font-family');
   });
 
-  it('puts code, a table and a quote on a card', () => {
+  it('put code, a table and a quote on a card', () => {
     for (const surface of ['.code', '.table-card', 'blockquote'])
       expect(piece(surface)).toContain('background-color: var(--card);');
   });
 
-  it('breaks a long address, rather than widening the page', () => {
-    expect(rule('.prose-doc')).toMatch(/^\.prose-doc \{\s*overflow-wrap: break-word;/);
+  it('break a long address, rather than widen the page', () => {
+    expect(doc()).toMatch(/^\s*overflow-wrap: break-word;/);
   });
 
-  it('draws code inside a quote on the ground again', () => {
+  it('draw code inside a quote on the ground again', () => {
     expect(piece('blockquote')).toContain('& .code { background-color: var(--background);');
   });
 
-  it('sets code at its ground’s weight, like an address', () => {
+  it('set code at its ground’s weight, like an address', () => {
     expect(piece('code')).toContain('font-weight: var(--ship-address-weight);');
   });
 });

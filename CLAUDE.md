@@ -12,17 +12,19 @@ and no site keeps a copy in its repository: its build takes the files from here.
 |---|---|
 | `index.css` | The look for Tailwind CSS v4, as one stylesheet, imported right after Tailwind |
 | `sheep.js` | The character: its construction, expressions, states and moves, as SVG. It draws, and never touches a page |
+| `logo.js` | The logo: the word as outlines, the sheep beside it, the app icon. It draws, as `sheep.js` does |
 | `charlie.js` | Charlie on a page: the canvas, the pointer, the moments, and when to draw |
 | `icons.js`, `icons.d.ts` | The icon set and its types |
 | `fonts.css`, `fonts/` | The two fonts a site serves: their declarations, their files and their licenses |
-| `images/` | The logo, the favicons, the app icon and the link preview, as the brand book makes them |
+| `public/` | The files every site serves as they are, laid out as a site serves them: the favicons, the app icon, the logo, the link preview |
 
 **Files as written, with no build step**: what is reviewed and tested is what ships. **It never ships React or any
 framework code**: the sites that use it run different frameworks and versions, and each owns its components.
 
-**The scripts are classic scripts and CommonJS at once.** A page loads `sheep.js` and then `charlie.js` with a script tag
-and shares their names; Node and a bundler load `sheep.js` and `icons.js` by name. So the package is `commonjs`, and
-neither file uses `import` or `export`.
+**The scripts are standard JavaScript modules.** Node, a bundler and a browser read the same file, nothing lands on a
+page's globals, and a bundler leaves out what a site doesn't import. Only `charlie.js` does something by being imported,
+so `sideEffects` in `package.json` names it. Refused: a second, bundled copy for a script tag, and a package of
+Charlie's own, which would give one design two versions to keep together.
 
 **Three licenses, one `LICENSE`:** the stylesheet is MIT, Charlie, the logo and the icons are all rights
 reserved, the fonts are OFL. A new file goes under one of them there.
@@ -37,10 +39,10 @@ publishes to `latest` from `main` only.
   Refused, each measured: CSS containment and an iframe (neither stops it), an `<img>` (costs more), and a second
   renderer that draws the shapes on the canvas (saves little, and is one more thing to keep like the SVG).
 - **Charlie moves on a budget:** 30 drawings a second on any screen, none out of sight or alone for 30 seconds, and
-  always through an upload. A drawing too many looks the same, so `tests/charlie.test.mjs` counts them.
+  always through an upload. A drawing too many looks the same, so `tests/charlie.test.js` counts them.
 - **Charlie decides when to draw; the page only says what happened,** with a `charlie` event. No pause and resume: one
   missed resume would leave Charlie frozen.
-- **With no `sheep.js`, the page still works:** nothing a site does waits on Charlie.
+- **Without Charlie, the page still works:** nothing a site does waits on `charlie.js`.
 
 ## What the stylesheet holds
 
@@ -48,6 +50,9 @@ publishes to `latest` from `main` only.
 `rounded-xl` in the site, `initial` can clear Tailwind's palette only beside it, and a site emits only what its pages
 use. So the file in the tarball is the file reviewed and tested, with no build step, as `tailwindcss` ships its own
 `theme.css` and shadcn its `tailwind.css`.
+
+**It brings the typography plugin** (`@plugin`, a dependency of this package), since `prose` is built on it: a site
+installs and names nothing more.
 
 Five parts, in this order (the file's header lists them):
 
@@ -57,7 +62,7 @@ Five parts, in this order (the file's header lists them):
 | The palette | `@theme` | The brand's five colors by their own names (`coral`, `raddle`, `ink`, `wool`, `white`), the quiet ones as one scale (`ink-200` to `ink-800`, Ink thinned toward Wool), Coral's two tints (`coral-100`, `coral-900`), the four status colors with their steps, the three font families, the corner scale. Tailwind's colors, faces and shadows are cleared with `initial` |
 | The roles | `@theme inline` | The names component kits read (shadcn's), plus the pen, the link, the Tint and the two hovers, each pointing at a variable the grounds set |
 | The grounds | `@layer base` | Three grounds, Wool (`:root`, `ground-wool`), Coral (`ground-coral`) and Ink (`.dark`), set the roles; focus rings, selected words, the browser's own controls; borders |
-| The pieces | `@utility` | `btn`, `link`, `address`, `status`, `card`, `panel`, `drop`, `field`, the headlines, `prose` (the typography plugin's colors, as roles, and our link), `prose-doc` (a long page people look things up in: its headings, and its cards), `charlie` and its `charge` gauge |
+| The pieces | `@utility` | `btn`, `link`, `address`, `status`, `card`, `panel`, `drop`, `field`, the headlines, `prose` (a long page: the typography plugin's, in the roles, with our headings, link and cards), Charlie's `charge` gauge |
 
 - **The roles are inline,** so `bg-card` compiles to `var(--card)` and follows the ground it sits in. CSS written by
   hand reads a role the same way, `var(--card)`; `var(--color-card)` would hold the root's value inside every ground.
@@ -108,19 +113,23 @@ declares it itself.
 ## Changing it
 
 A change to a value, a role, a piece, Charlie or an icon is a change to the brand first: the brand decides, then this file changes,
-with its test. Never add a color, a shadow or a piece the brand hasn't decided.
+package changes, with its test. Never add a color, a shadow or a piece the brand hasn't decided.
+
+**`public/` is drawn, never edited:** `pnpm draw` makes it from `logo.js`, and a test holds its SVGs to the code. The
+link preview, `share.png`, is the one picture made elsewhere and copied in. **A file is added there only when every site
+serves it,** since each site copies the folder whole.
 
 **A change here reaches every site that uses the package.** Move all their pins to the new version together, so no two
-sites wear different looks. `prose-doc` styles classes each site's own Markdown writes (`.code`, `.table-card`,
+sites wear different looks. `prose` styles classes each site's own Markdown writes (`.code`, `.table-card`,
 `.anchor`): a renamed or added one is a change in every site too.
 
 ## Tests
 
-`tests/files.test.mjs` holds the files beside the stylesheet to it: the families, Charlie's colors, the pictures.
-`tests/charlie.test.mjs` runs the two scripts on a page and counts Charlie's drawings; `tests/icons.test.mjs` loads the
-icons and the drawing by name.
+`tests/files.test.js` holds the files beside the stylesheet to it: the families, Charlie's colors, and `public/` to the
+code that draws it. `tests/charlie.test.js` runs `charlie.js` on a page and counts Charlie's drawings;
+`tests/icons.test.js` loads the scripts by the package's name, as a site does.
 
-`tests/theme.test.mjs` compiles the stylesheet with Tailwind's own CLI, from a page that imports the package by name
+`tests/theme.test.js` compiles the stylesheet with Tailwind's own CLI, from a page that imports the package by name
 as a site does, and asserts the compiled rules: the palette's values, what is cleared, the roles and the three
 grounds, the corners, the measures and the headline scale, that a piece is emitted only when a page uses it and gives
 way to a utility beside it, the states, an address's weight on each ground, Tailwind's own font, transition and
@@ -133,6 +142,7 @@ apart from the Tint, in light and in dark. Each expected value and threshold is 
 pnpm test:ci        # the suite
 pnpm lint           # Biome
 pnpm check:package  # publint, against what ships
+pnpm draw           # public/, from the code; needs rsvg-convert and magick
 ```
 
 ## Releasing
@@ -142,6 +152,6 @@ version publishes to `latest` from `main`. `ci.yml` is the trusted publisher: ne
 
 ## Tooling
 
-Biome, Tailwind and the CLI are exact-pinned. `biome.jsonc` carries one marked deviation: the CSS parser reads
-Tailwind's directives. Biome lints the grounds and does not read inside a `@utility`, so a piece's declarations are
-held by the suite's compiled rules.
+Biome, Tailwind and the CLI are exact-pinned. `biome.jsonc` carries two marked deviations: `sheep.js`,
+`logo.js` and `icons.js` are left out, to keep their hand layout, and the CSS parser reads Tailwind's directives. Biome lints the
+grounds and does not read inside a `@utility`, so a piece's declarations are held by the suite's compiled rules.
