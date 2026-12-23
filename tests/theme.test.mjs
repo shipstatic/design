@@ -349,29 +349,34 @@ describe('long words', () => {
 });
 
 describe('a doc', () => {
+  // A piece of `prose-doc`, as compiled: nested in its rule.
+  const piece = (selector) => {
+    const doc = rule('.prose-doc');
+    const at = doc.indexOf(`& ${selector} {`);
+    return at < 0 ? null : doc.slice(at, doc.indexOf('\n    }', at)).replace(/\s+/g, ' ');
+  };
+
   it('sets a section as a headline, and what is under it in the system font at 16 px', () => {
-    expect(rule('.prose-doc h2')).toContain('font-family: var(--font-headline);');
-    expect(rule('.prose-doc h3')).toContain('font-size: 1rem;');
-    expect(rule('.prose-doc h3')).not.toContain('font-family');
+    expect(piece('h2')).toContain('font-family: var(--font-headline);');
+    expect(piece('h3')).toContain('font-size: 1rem;');
+    expect(piece('h3')).not.toContain('font-family');
   });
 
   it('puts code, a table and a quote on a card', () => {
-    for (const piece of ['.code', '.table-card', 'blockquote'])
-      expect(rule(`.prose-doc ${piece}`)).toContain('background-color: var(--card);');
+    for (const surface of ['.code', '.table-card', 'blockquote'])
+      expect(piece(surface)).toContain('background-color: var(--card);');
   });
 
   it('breaks a long address, rather than widening the page', () => {
-    expect(css).toMatch(/\.prose-doc \{\s*overflow-wrap: break-word;/);
+    expect(rule('.prose-doc')).toMatch(/^\.prose-doc \{\s*overflow-wrap: break-word;/);
   });
 
   it('draws code inside a quote on the ground again', () => {
-    expect(rule('.prose-doc blockquote').replace(/\s+/g, ' ')).toContain(
-      '& .code { background-color: var(--background);',
-    );
+    expect(piece('blockquote')).toContain('& .code { background-color: var(--background);');
   });
 
   it('sets code at its ground’s weight, like an address', () => {
-    expect(rule('.prose-doc code')).toContain('font-weight: var(--ship-address-weight);');
+    expect(piece('code')).toContain('font-weight: var(--ship-address-weight);');
   });
 });
 
