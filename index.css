@@ -493,6 +493,155 @@
   }
 }
 
+/* Beside `prose`, a doc: a long page people look things up in (the docs, the brand book). It adds the headings, and
+   code, tables and quotes as cards. The site's Markdown writes three classes for it: `.code` around a <pre> and its
+   copy button, `.table-card` around a <table>, `.anchor` on a heading's link to itself. */
+@utility prose-doc {
+  & h2 {
+    @apply headline-section;
+    margin: 3.5rem 0 0.875rem;
+  }
+  & h3 {
+    margin: 2.25rem 0 0.5rem;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  & > :first-child {
+    margin-top: 0;
+  }
+
+  /* The link to a section: there under a pointer or on the keyboard. A finger has no hover, and "On this page" has
+     the same links. */
+  & .anchor {
+    display: inline-flex;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    color: var(--muted-foreground);
+    opacity: 0;
+  }
+  & :is(h2, h3):hover .anchor,
+  & .anchor:focus-visible {
+    opacity: 1;
+  }
+
+  & code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    font-weight: var(--ship-address-weight);
+    overflow-wrap: break-word;
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+
+  /* The code scrolls beside its copy button, so the button never covers it. The button is quiet, on the card, and
+     turns the ground's color. */
+  & .code {
+    display: flex;
+    align-items: flex-start;
+    margin-block: 1.25rem;
+    border-radius: var(--radius-xl);
+    background-color: var(--card);
+    & .btn {
+      margin: 0.625rem 0.625rem 0.625rem 0;
+      color: var(--muted-foreground);
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--background);
+          color: var(--foreground);
+        }
+      }
+    }
+  }
+  & pre {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 1.125rem 1rem 1.125rem 1.5rem;
+    border-radius: 0;
+    background-color: transparent;
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+  & pre code {
+    font-size: inherit;
+  }
+  /* A comment. */
+  & pre i {
+    font-style: normal;
+    color: var(--muted-foreground);
+  }
+
+  & .table-card {
+    margin-block: 1.25rem;
+    overflow-x: auto;
+    border-radius: var(--radius-xl);
+    background-color: var(--card);
+  }
+  & table {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  & :is(th, td) {
+    padding: 0.6875rem 0.875rem;
+    text-align: left;
+    vertical-align: top;
+    &:first-child {
+      padding-left: 1.5rem;
+    }
+    &:last-child {
+      padding-right: 1.5rem;
+    }
+  }
+  /* On a phone the cells sit closer, so a table scrolls only when its words don't fit. */
+  @variant max-sm {
+    & :is(th, td) {
+      padding-inline: 0.5rem;
+      &:first-child {
+        padding-left: 1rem;
+      }
+      &:last-child {
+        padding-right: 1rem;
+      }
+    }
+  }
+  & th {
+    padding-top: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    color: var(--muted-foreground);
+  }
+
+  & blockquote {
+    margin-block: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    border: 0;
+    border-radius: var(--radius-xl);
+    background-color: var(--card);
+    font-style: normal;
+    font-weight: 400;
+    & > :first-child {
+      margin-top: 0;
+    }
+    & > :last-child {
+      margin-bottom: 0;
+    }
+    & p::before,
+    & p::after {
+      content: none;
+    }
+    /* A card inside a card is the ground again. */
+    & .code {
+      background-color: var(--background);
+      & .btn:hover {
+        background-color: var(--card);
+      }
+    }
+  }
+}
+
 /* -------- the pieces: surfaces -------- */
 
 /* A card: the other light color, with no outline. A card, a panel and the drop zone share one inset, 24 px, so their

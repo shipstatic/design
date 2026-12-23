@@ -57,7 +57,7 @@ Five parts, in this order (the file's header lists them):
 | The palette | `@theme` | The brand's five colors by their own names (`coral`, `raddle`, `ink`, `wool`, `white`), the quiet ones as one scale (`ink-200` to `ink-800`, Ink thinned toward Wool), Coral's two tints (`coral-100`, `coral-900`), the four status colors with their steps, the three font families, the corner scale. Tailwind's colors, faces and shadows are cleared with `initial` |
 | The roles | `@theme inline` | The names component kits read (shadcn's), plus the pen, the link, the Tint and the two hovers, each pointing at a variable the grounds set |
 | The grounds | `@layer base` | Three grounds, Wool (`:root`, `ground-wool`), Coral (`ground-coral`) and Ink (`.dark`), set the roles; focus rings, selected words, the browser's own controls; borders |
-| The pieces | `@utility` | `btn`, `link`, `address`, `status`, `card`, `panel`, `drop`, `field`, the headlines, `prose` (the typography plugin's colors, as roles, and our link), `charlie` and its `charge` gauge |
+| The pieces | `@utility` | `btn`, `link`, `address`, `status`, `card`, `panel`, `drop`, `field`, the headlines, `prose` (the typography plugin's colors, as roles, and our link), `prose-doc` (a long page people look things up in: its headings, and its cards), `charlie` and its `charge` gauge |
 
 - **The roles are inline,** so `bg-card` compiles to `var(--card)` and follows the ground it sits in. CSS written by
   hand reads a role the same way, `var(--card)`; `var(--color-card)` would hold the root's value inside every ground.

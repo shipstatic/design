@@ -14,7 +14,7 @@ const PAGE = [
   'rounded-md rounded-xl font-headline font-mono dark:bg-ink',
   'btn btn-sm btn-primary btn-secondary card panel drop field status status-live link address address-hero',
   'headline-page headline-section bg-tint bg-ink-200 bg-coral-100',
-  'charge prose',
+  'charge prose prose-doc',
 ].join(' ');
 
 let site;
@@ -345,6 +345,29 @@ describe('long words', () => {
     expect(link).toContain('color: var(--link); text-decoration-line: underline;');
     expect(link).toContain('text-underline-offset: 3px;');
     expect(link).toContain('font-weight: inherit;');
+  });
+});
+
+describe('a doc', () => {
+  it('sets a section as a headline, and what is under it in the system font at 16 px', () => {
+    expect(rule('.prose-doc h2')).toContain('font-family: var(--font-headline);');
+    expect(rule('.prose-doc h3')).toContain('font-size: 1rem;');
+    expect(rule('.prose-doc h3')).not.toContain('font-family');
+  });
+
+  it('puts code, a table and a quote on a card', () => {
+    for (const piece of ['.code', '.table-card', 'blockquote'])
+      expect(rule(`.prose-doc ${piece}`)).toContain('background-color: var(--card);');
+  });
+
+  it('draws code inside a quote on the ground again', () => {
+    expect(rule('.prose-doc blockquote').replace(/\s+/g, ' ')).toContain(
+      '& .code { background-color: var(--background);',
+    );
+  });
+
+  it('sets code at its ground’s weight, like an address', () => {
+    expect(rule('.prose-doc code')).toContain('font-weight: var(--ship-address-weight);');
   });
 });
 
