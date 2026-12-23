@@ -110,6 +110,10 @@ declares it itself.
 A change to a value, a role, a piece, Charlie or an icon is a change to the brand first: the brand decides, then this file changes,
 with its test. Never add a color, a shadow or a piece the brand hasn't decided.
 
+**A change here reaches every site that uses the package.** Move all their pins to the new version together, so no two
+sites wear different looks. `prose-doc` styles classes each site's own Markdown writes (`.code`, `.table-card`,
+`.anchor`): a renamed or added one is a change in every site too.
+
 ## Tests
 
 `tests/files.test.mjs` holds the files beside the stylesheet to it: the families, Charlie's colors, the pictures.
