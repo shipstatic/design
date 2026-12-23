@@ -36,6 +36,7 @@ it('the pictures every site serves are here, under their names', () => {
     'app-icon-512.png',
     'shipstatic-small.svg',
     'shipstatic-small-white.svg',
+    'shipstatic-white.svg',
     'og-shipstatic.png',
   ]) {
     expect(existsSync(require.resolve(`@shipstatic/design/images/${name}`))).toBe(true);
