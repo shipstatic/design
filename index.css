@@ -467,6 +467,28 @@
   color: var(--ship-offline);
 }
 
+/* -------- the pieces: long words -------- */
+
+/* A page of words written in Markdown (the legal pages, the docs): the colors of the typography plugin's `prose`, as
+   roles, so one class reads right on every ground and in both themes. The site adds the plugin
+   (@plugin "@tailwindcss/typography"), which owns the sizes and the spacing. */
+@utility prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--foreground);
+  --tw-prose-links: var(--link);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--muted-foreground);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-code: var(--foreground);
+  --tw-prose-pre-bg: var(--card);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+}
+
 /* -------- the pieces: surfaces -------- */
 
 /* A card: the other light color, with no outline. A card, a panel and the drop zone share one inset, 24 px, so their

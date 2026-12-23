@@ -57,7 +57,7 @@ Five parts, in this order (the file's header lists them):
 | The palette | `@theme` | The brand's five colors by their own names (`coral`, `raddle`, `ink`, `wool`, `white`), the quiet ones as one scale (`ink-200` to `ink-800`, Ink thinned toward Wool), Coral's two tints (`coral-100`, `coral-900`), the four status colors with their steps, the three font families, the corner scale. Tailwind's colors, faces and shadows are cleared with `initial` |
 | The roles | `@theme inline` | The names component kits read (shadcn's), plus the pen, the link, the Tint and the two hovers, each pointing at a variable the grounds set |
 | The grounds | `@layer base` | Three grounds, Wool (`:root`, `ground-wool`), Coral (`ground-coral`) and Ink (`.dark`), set the roles; focus rings, selected words, the browser's own controls; borders |
-| The pieces | `@utility` | `btn`, `link`, `address`, `status`, `card`, `panel`, `drop`, `field`, the headlines, `charlie` and its `charge` gauge |
+| The pieces | `@utility` | `btn`, `link`, `address`, `status`, `card`, `panel`, `drop`, `field`, the headlines, `prose` (the typography plugin's colors, as roles), `charlie` and its `charge` gauge |
 
 - **The roles are inline,** so `bg-card` compiles to `var(--card)` and follows the ground it sits in. CSS written by
   hand reads a role the same way, `var(--card)`; `var(--color-card)` would hold the root's value inside every ground.
@@ -81,7 +81,7 @@ Five parts, in this order (the file's header lists them):
 - **The variables are of three kinds.** The roles are the contract: shadcn's names plus `pen`, `link`, `tint`,
   `pen-width` and the two hovers; the grounds set them, every piece reads them, and a site may read them or set
   `pen-width` on its root, which no ground resets. A piece's input is set on the element by the script that draws it
-  (`--level` on the charge gauge). Every other variable is the file's own and carries `--ship-`, as Tailwind's carry
+  (`--level` on the charge gauge); `prose` sets the typography plugin's own `--tw-prose-` ones. Every other variable is the file's own and carries `--ship-`, as Tailwind's carry
   `--tw-`: a site never sets one. A test holds every variable the file sets or reads to one of the three.
 - **What Tailwind already does stays Tailwind's:** the page font is its `--default-font-family`, pointed at the
   brand's sans; a button moves with its `--default-transition-duration` and timing function, and takes its

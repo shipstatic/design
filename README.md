@@ -34,6 +34,7 @@ colors and shadows are cleared: only the brand's draw.
 | `ground-wool`, `ground-coral`, `dark` | A band and the roles inside it: Wool, Coral, Ink |
 | `btn` with `btn-primary` or `btn-secondary`, `btn-sm`, `btn-icon` | A pill button, 48 px or 36 px |
 | `link`, `address`, `address-hero` | A link in a sentence, an address, the link as the hero |
+| `prose` | A page of words written in Markdown: the typography plugin's `prose`, in the roles |
 | `status` with `status-live`, `status-pending`, `status-failed`, `status-offline` | A status label |
 | `card`, `panel`, `drop` | A surface, one outlined by the pen, the drop zone |
 | `field` | A text field, a pill; on a text area, a card's corners |

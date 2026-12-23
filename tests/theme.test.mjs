@@ -14,7 +14,7 @@ const PAGE = [
   'rounded-md rounded-xl font-headline font-mono dark:bg-ink',
   'btn btn-sm btn-primary btn-secondary card panel drop field status status-live link address address-hero',
   'headline-page headline-section bg-tint bg-ink-200 bg-coral-100',
-  'charge',
+  'charge prose',
 ].join(' ');
 
 let site;
@@ -320,6 +320,7 @@ describe('the variables', () => {
     for (const name of [...set, ...read]) {
       if (
         name.startsWith('--ship-') ||
+        name.startsWith('--tw-prose-') ||
         (read.includes(name) && !set.includes(name) && THEME.test(name))
       )
         continue;
@@ -327,6 +328,16 @@ describe('the variables', () => {
         name.slice(2),
       );
     }
+  });
+});
+
+describe('long words', () => {
+  it('take every color from a role, so one class reads right in both themes', () => {
+    const prose = rule('.prose');
+    expect(prose).toContain('--tw-prose-body: var(--foreground);');
+    expect(prose).toContain('--tw-prose-links: var(--link);');
+    expect(prose).toContain('--tw-prose-pre-bg: var(--card);');
+    expect(prose).not.toContain('var(--color-');
   });
 });
 
