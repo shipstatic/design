@@ -14,7 +14,8 @@ and no site keeps a copy in its repository: its build takes the files from here.
 | `sheep.js` | The character: its construction, expressions, states and moves, as SVG. It draws, and never touches a page |
 | `logo.js` | The logo: the word as outlines, the sheep beside it, the app icon. It draws, as `sheep.js` does |
 | `charlie.js` | Charlie on a page: the canvas, the pointer, the moments, and when to draw |
-| `icons.js`, `icons.d.ts` | The icon set and its types |
+| `icons.js` | The icon set |
+| `*.d.ts` | The types of the three that draw: only the names a site uses. A TypeScript site needs them to import one |
 | `fonts.css`, `fonts/` | The two fonts a site serves: their declarations, their files and their licenses |
 | `public/` | The files every site serves as they are, laid out as a site serves them: the favicons, the app icon, the logo, the link preview |
 
@@ -116,8 +117,8 @@ A change to a value, a role, a piece, Charlie or an icon is a change to the bran
 package changes, with its test. Never add a color, a shadow or a piece the brand hasn't decided.
 
 **`public/` is drawn, never edited:** `pnpm draw` makes it from `logo.js`, and a test holds its SVGs to the code. The
-link preview, `share.png`, is the one picture made elsewhere and copied in. **A file is added there only when every site
-serves it,** since each site copies the folder whole.
+link preview, `share.png`, is the one picture made elsewhere and copied in. **Every site copies the folder whole,** so a
+file added there is served by all of them (`logo.svg` and `logo.png` are there for www's published addresses).
 
 **A change here reaches every site that uses the package.** Move all their pins to the new version together, so no two
 sites wear different looks. `prose` styles classes each site's own Markdown writes (`.code`, `.table-card`,

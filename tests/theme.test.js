@@ -61,8 +61,8 @@ const layerOf = (at) => css.slice(css.lastIndexOf('@layer ', at)).match(/^@layer
 describe('what the browser is told', () => {
   // Without it, Chrome on Android darkens a light page by itself: white words on Coral, and Charlie's line gone.
   it('is one theme and only that, on every ground', () => {
-    expect(css).toMatch(/:root, \.ground-coral \{\s*color-scheme: only light;/);
-    expect(css).toMatch(/\n\s*\.dark \{\s*color-scheme: only dark;/);
+    expect(css).toMatch(/:root, \.ground-wool, \.ground-coral \{\s*color-scheme: only light;/);
+    expect(css).toMatch(/\n\s*\.dark, \.dark \.ground-wool \{\s*color-scheme: only dark;/);
   });
 });
 
@@ -101,15 +101,17 @@ describe('the roles', () => {
   });
 
   it('turn the action, the words and the pen Wool on Ink: the light theme with Ink and Wool swapped', () => {
-    expect(css).toMatch(/\.dark \{[^}]*--primary: var\(--color-wool\);/);
-    expect(css).toMatch(/\.dark \{[^}]*--foreground: var\(--color-wool\);/);
-    expect(css).toMatch(/:root, \.ground-coral \{[^}]*--pen: var\(--primary\);/);
-    expect(css).toMatch(/\n\s*\.dark \{[^}]*--pen: var\(--primary\);/);
+    expect(css).toMatch(/\.dark, \.dark \.ground-wool \{[^}]*--primary: var\(--color-wool\);/);
+    expect(css).toMatch(/\.dark, \.dark \.ground-wool \{[^}]*--foreground: var\(--color-wool\);/);
+    expect(css).toMatch(/:root, \.ground-wool, \.ground-coral \{[^}]*--pen: var\(--primary\);/);
+    expect(css).toMatch(/\n\s*\.dark, \.dark \.ground-wool \{[^}]*--pen: var\(--primary\);/);
   });
 
   it('make the Tint a role that turns with the theme', () => {
     expect(rule('.bg-tint')).toContain('background-color: var(--tint);');
-    expect(css).toMatch(/\n\s*\.dark \{[^}]*--tint: var\(--color-coral-900\);/);
+    expect(css).toMatch(
+      /\n\s*\.dark, \.dark \.ground-wool \{[^}]*--tint: var\(--color-coral-900\);/,
+    );
   });
 
   it('keep three grounds: Wool, Coral and Ink', () => {
@@ -220,8 +222,10 @@ describe('the pieces', () => {
   });
 
   it('make the secondary the hairline, in both themes, wherever it sits', () => {
-    expect(css).toMatch(/:root, \.ground-coral \{[^}]*--secondary: var\(--border\);/);
-    expect(css).toMatch(/\n\s*\.dark \{[^}]*--secondary: var\(--border\);/);
+    expect(css).toMatch(
+      /:root, \.ground-wool, \.ground-coral \{[^}]*--secondary: var\(--border\);/,
+    );
+    expect(css).toMatch(/\n\s*\.dark, \.dark \.ground-wool \{[^}]*--secondary: var\(--border\);/);
     for (const piece of ['.card', '.panel', '.drop'])
       expect(rule(piece)).not.toContain('--secondary');
   });
@@ -276,15 +280,17 @@ describe('the pieces', () => {
 
   it('turn a label with the theme, through the file’s own variables', () => {
     expect(rule('.status-live')).toContain('background-color: var(--ship-live-bg);');
-    expect(css).toMatch(/\n\s*\.dark \{[^}]*--ship-live-bg: var\(--color-live-900\);/);
+    expect(css).toMatch(
+      /\n\s*\.dark, \.dark \.ground-wool \{[^}]*--ship-live-bg: var\(--color-live-900\);/,
+    );
   });
 
   it('set an address at its ground’s weight: 500 on Ink, and 400 again on Coral', () => {
     expect(rule('.address')).toContain('font-weight: var(--ship-address-weight);');
     expect(rule('.address')).not.toContain('.dark');
     expect(rule('.address-hero')).not.toContain('.dark');
-    expect(css).toMatch(/:root, \.ground-coral \{[^}]*--ship-address-weight: 400;/);
-    expect(css).toMatch(/\n\s*\.dark \{[^}]*--ship-address-weight: 500;/);
+    expect(css).toMatch(/:root, \.ground-wool, \.ground-coral \{[^}]*--ship-address-weight: 400;/);
+    expect(css).toMatch(/\n\s*\.dark, \.dark \.ground-wool \{[^}]*--ship-address-weight: 500;/);
   });
 });
 
@@ -410,7 +416,7 @@ describe('the contrast, in both themes', () => {
       (m) => [m[1], m[2]],
     ),
   );
-  const light = block(':root,\n  .ground-coral');
+  const light = block(':root,\n  .ground-wool,\n  .ground-coral');
   const theme = { light, dark: { ...light, ...block('  .dark') } };
   const hex = (t, value) => {
     for (let v = value, n = 0; n < 9; n++) {

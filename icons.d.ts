@@ -1,9 +1,65 @@
 // The types of the icon set, `icons.js`.
+export type IconName =
+  | 'online'
+  | 'upload'
+  | 'download'
+  | 'site'
+  | 'folder'
+  | 'image'
+  | 'link'
+  | 'copy'
+  | 'external'
+  | 'share'
+  | 'qr'
+  | 'domain'
+  | 'agent'
+  | 'offline'
+  | 'live'
+  | 'pending'
+  | 'paused'
+  | 'alert'
+  | 'help'
+  | 'loader'
+  | 'circle'
+  | 'calendar'
+  | 'check'
+  | 'close'
+  | 'plus'
+  | 'trash'
+  | 'search'
+  | 'refresh'
+  | 'undo'
+  | 'tag'
+  | 'more'
+  | 'morev'
+  | 'logout'
+  | 'down'
+  | 'up'
+  | 'left'
+  | 'right'
+  | 'updown'
+  | 'panel'
+  | 'list'
+  | 'grid'
+  | 'explore'
+  | 'user'
+  | 'members'
+  | 'account'
+  | 'lock'
+  | 'key'
+  | 'card'
+  | 'mail'
+  | 'settings'
+  | 'tools'
+  | 'code'
+  | 'language'
+  | 'sun'
+  | 'moon';
 export declare const ICONS: Record<
-  string,
+  IconName,
   { name: string; group: string; d: string[]; spin?: boolean }
 >;
 /** The icon as an `<svg>`, `px` wide, in the color of the words around it; `classes` join its own. */
-export declare function icon(id: string, px: number, classes?: string): string;
+export declare function icon(id: IconName, px?: number, classes?: string): string;
 /** The line weight, in grid units, at a size. */
 export declare function ICON_STROKE(px: number): number;

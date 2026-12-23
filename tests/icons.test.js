@@ -12,6 +12,18 @@ it('draws every icon in the color of the words around it, and holds its size in 
   }
 });
 
+it('has types that name exactly what the scripts give', async () => {
+  const types = (file) => readFileSync(file, 'utf8');
+  const named = [...types('icons.d.ts').matchAll(/^ {2}\| '([\w-]+)'/gm)].map((match) => match[1]);
+  expect(named).toEqual(Object.keys(ICONS));
+  for (const file of ['sheep', 'logo', 'icons']) {
+    const script = await import(`@shipstatic/design/${file}.js`);
+    const declared = [...types(`${file}.d.ts`).matchAll(/declare (?:const|function) (\w+)/g)];
+    expect(declared.length).toBeGreaterThan(2);
+    for (const [, name] of declared) expect(script, name).toHaveProperty(name);
+  }
+});
+
 it("joins a site's classes to the icon's own", () => {
   expect(icon('copy', 16, 'mt-px hidden')).toMatch(/^<svg class="shrink-0 mt-px hidden" /);
   expect(icon('loader', 16, 'mt-px')).toMatch(/^<svg class="shrink-0 animate-spin mt-px" /);

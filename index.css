@@ -151,6 +151,7 @@
      the small words a Coral ground changes (the --ship-*-in-card values). A Coral ground keeps all of these in both
      themes. The browser is told which it is, and only that: one that darkens pages by itself leaves ours alone. */
   :root,
+  .ground-wool,
   .ground-coral {
     color-scheme: only light;
     --background: var(--color-wool);
@@ -179,16 +180,11 @@
     --ship-address-weight: 400;
   }
 
-  /* Wool, named: the light ground again inside something else (a band of light under a Coral one). */
-  .ground-wool {
-    --background: var(--color-wool);
-    --card: var(--color-white);
-  }
-
-  /* Dark, on Ink: the light theme with Ink and Wool swapped. Wool does what Ink does there (the words, the action, the
+  /* Dark, on Ink, and a Wool band inside it: the light theme with Ink and Wool swapped. Wool does what Ink does there (the words, the action, the
      links and the pen), a card is a step lighter than the ground, the Tint and the labels are thinned toward Ink, and
      an address is DM Mono at 500, which holds its strokes on a dark ground. */
-  .dark {
+  .dark,
+  .dark .ground-wool {
     color-scheme: only dark;
     --background: var(--color-ink);
     --foreground: var(--color-wool);
@@ -214,13 +210,6 @@
     --ship-link-in-card: var(--color-wool);
     --ship-muted-in-card: var(--color-ink-400);
     --ship-address-weight: 500;
-  }
-
-  /* In the dark theme Wool is Ink, and its cards the step lighter. */
-  .dark .ground-wool,
-  .ground-wool.dark {
-    --background: var(--color-ink);
-    --card: var(--color-ink-800);
   }
 
   /* A ground paints itself; bands meet in a straight color change, with no line between them. The browser's own
