@@ -5,3 +5,5 @@ export declare function lockup(px: number, ink?: string, id?: string): string;
 export declare function stacked(px: number, ink?: string, id?: string): string;
 /** The sheep alone. */
 export declare function logoMark(id: string, attrs?: string): string;
+/** The sheep alone, corrected for a browser tab: hand-placed at 16, the vector at any other size. */
+export declare function favicon(px?: number, id?: string): string;

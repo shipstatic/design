@@ -11,16 +11,18 @@
 //                         sheep's ids unique on the page (one is made up if not given).
 //   stacked(px, ink, id)  the stacked logo, for square spaces: the sheep px tall, centered above the word. The word's
 //                         cap height is a third of the sheep (LOGO.stack), the gap between them 0.6 cap heights.
-//   logoMark(id, attrs)   the sheep alone, in the tightest square around it: the favicon, and any place under 24 px
+//   logoMark(id, attrs)   the sheep alone, in the tightest square around it: any place under 24 px
+//   favicon(px, id)       the logo's sheep corrected for a browser tab: at 16 its face is placed pixel by pixel; at any
+//                         other size, 32 when none is given, the vector. The reasons: FAVICON.md
 //   appIcon(px, id)       the sheep alone on a full Coral square, which every platform rounds by itself
 //   lockupGeometry(px)    where everything sits, in px, for construction drawings
 // Below LOGO.small px tall the word takes its small spacing; below LOGO.minimum px, use logoMark() alone.
 // ============================================================
-import { CORAL, f2, INK, LINE, P, sheep, TAU, woolR } from './sheep.js';
+import { CORAL, EYES, f2, head, HEAD_BASE, HS, INK, LINE, P, sheep, sized, TAU, W, woolPath, woolR } from './sheep.js';
 
 // ============================================================
 // THE LOGO MARK: the small sheep at rest, in the tightest square around its wool (the outline included), centered on
-// the wool's real edges. The logo, the favicon and every lockup use this one drawing at every size: it never takes a
+// the wool's real edges. The logo and every lockup use this one drawing at every size: it never takes a
 // state and never gets pupils.
 // ============================================================
 const LOGO_BOX = (() => {
@@ -34,6 +36,35 @@ const LOGO_BOX = (() => {
 })();
 const logoMark = (id, attrs = '') =>
   `<svg viewBox="${f2(LOGO_BOX.x)} ${f2(LOGO_BOX.y)} ${f2(LOGO_BOX.size)} ${f2(LOGO_BOX.size)}" ${attrs}>${sheep(id, {}, 'small')}</svg>`;
+
+// ============================================================
+// THE FAVICON: the same sheep, corrected for its size (FAVICON.md). Drawn on a square of 16 units, one a pixel in a tab:
+// the wool fills the square, each eye is centered on a pixel, and the outline and the eyes are a little bolder.
+// ============================================================
+const FAVICON = { line: 3.8, line16: 4.2, eye: { x: 1.5, y: 8.5, r: 0.75 } };   // lines in sheep units (the logo's is LINE), the eye in pixels
+// The face at 16 px, from row 5: the left half, mirrored. # is Ink, 1 to 9 Ink in tenths over the wool, o an eye.
+const FACE16 = [
+  '     321',   // the forehead wool
+  '   3###8',   // the brow, dipping in the middle
+  '   #6###',   // the ears' tips, a row lower: the droop
+  '     #o#',
+  '     ###',
+  '     6##',
+  '      58',   // the chin
+];
+function favicon(px = 32, id = 'fav') {
+  const small = px === 16, line = small ? FAVICON.line16 : FAVICON.line, { x, y, r } = FAVICON.eye;
+  const mid = LOGO_BOX.size / 2, k = 8 / (mid - LINE / 2 + line / 2);   // sheep units to pixels
+  const wool = `<g transform="translate(8 8) scale(${k.toFixed(5)}) translate(${f2(-LOGO_BOX.x - mid)} ${f2(-LOGO_BOX.y - mid)})">${woolPath().replace(`stroke-width="${LINE}"`, `stroke-width="${line}"`)}</g>`;
+  const pixel = (c, col, row) => (c === ' ' ? '' : `<rect x="${col}" y="${row + 5}" width="1" height="1" fill="${c === 'o' ? W : INK}"${c > '0' && c <= '9' ? ` fill-opacity="0.${c}"` : ''}/>`);
+  const face = () => `<g shape-rendering="crispEdges">${FACE16.map((half, row) => [...half, ...[...half].reverse()].map((c, col) => pixel(c, col, row)).join('')).join('')}</g>`;
+  const drawn = () => {
+    const at = f2(x / k / HS), wide = f2(r / k / HS), was = f2(EYES.r);
+    const eyes = sized('small', () => head(id)).replaceAll(`cx="-${f2(EYES.x)}"`, `cx="-${at}"`).replaceAll(`cx="${f2(EYES.x)}"`, `cx="${at}"`).replaceAll(`rx="${was}" ry="${was}"`, `rx="${wide}" ry="${wide}"`);
+    return `<g transform="translate(8 ${y}) scale(${k.toFixed(5)}) translate(0 ${f2(-HEAD_BASE - HS * EYES.y)})">${eyes}</g>`;
+  };
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">${wool}${small ? face() : drawn()}</svg>`;
+}
 
 // The mark takes 0.68 of the square, so its wool stays clear of the roundest corner a platform cuts.
 const appIcon = (px, id) => {
@@ -92,4 +123,4 @@ function stacked(px, ink = INK, id = 'stacked' + ++STACK_N) {
     + `<g transform="translate(${f2(wordX)} ${f2(base)}) scale(${k.toFixed(6)} ${(-k).toFixed(6)})" fill="${ink}">${word}</g></svg>`;
 }
 
-export { appIcon, LOGO, LOGO_BOX, lockup, lockupGeometry, logoMark, stacked, WORDMARK };
+export { appIcon, favicon, LOGO, LOGO_BOX, lockup, lockupGeometry, logoMark, stacked, WORDMARK };

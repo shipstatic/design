@@ -59,6 +59,14 @@ site built with Tailwind's CLI copies `fonts/` beside its compiled stylesheet.
 `/favicon.svg`, `/apple-touch-icon.png`, `/logo.svg`, `/logo.png`, `/share.png` and `/assets/img/shipstatic-small.svg`
 (with `-white` and `-wool`).
 
+A page links the favicon as the ICO alone, with its sizes, and never the SVG beside it: a browser that finds an SVG draws
+every size from it, and the one made for a tab is never seen. `FAVICON.md` in the repository says how it is drawn.
+
+```html
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+```
+
 ## Charlie
 
 A canvas says where Charlie stands, and one import puts Charlie there:

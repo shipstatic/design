@@ -17,6 +17,7 @@ and no site keeps a copy in its repository: its build takes the files from here.
 | `icons.js` | The icon set |
 | `*.d.ts` | The types of the three that draw: only the names a site uses. A TypeScript site needs them to import one |
 | `fonts.css`, `fonts/` | The two fonts a site serves: their declarations, their files and their licenses |
+| `FAVICON.md` | The favicon's full design: the drawing for each size, how a page links it, what was refused |
 | `public/` | The files every site serves as they are, laid out as a site serves them: the favicons, the app icon, the logo, the link preview |
 
 **Files as written, with no build step**: what is reviewed and tested is what ships. **It never ships React or any
@@ -143,7 +144,7 @@ apart from the Tint, in light and in dark. Each expected value and threshold is 
 pnpm test:ci        # the suite
 pnpm lint           # Biome
 pnpm check:package  # publint, against what ships
-pnpm draw           # public/, from the code; needs rsvg-convert and magick
+pnpm draw           # public/, from the code; needs rsvg-convert
 ```
 
 ## Releasing
