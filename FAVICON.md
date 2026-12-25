@@ -66,7 +66,8 @@ The logo, the app icon and the avatars keep the logo's own drawing. Under 24 px 
 | The ICO with `sizes="32x32"`, and the SVG | Draws both sizes from the SVG | Loads the SVG |
 | The ICO with its three sizes, and the SVG | Keeps our 16 and our 32 | Loads the SVG |
 
-Not measured: Safari, and Windows at 125% or 150%, where a tab's icon is 20 or 24 px.
+Safari 26.2, with the ICO alone, was checked by eye in a real tab, and looks right; which size it picks was not
+measured. Not checked: Windows at 125% or 150%, where a tab's icon is 20 or 24 px.
 
 ## Refused
 
