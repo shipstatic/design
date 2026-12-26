@@ -22,15 +22,17 @@ A tab gives an icon 16 × 16 pixels, or 32 × 32 on a retina screen. The logo's 
 | **32** | A tab on a retina screen | The vector |
 | **48** | Larger places, such as a shortcut | The vector |
 
-**The vector** is the logo's sheep with four corrections and nothing else:
+**The vector** is the logo's sheep with five corrections and nothing else:
 
 - The wool fills the square and is centered in it.
 - The face sits on the pixel grid: each eye is centered on one pixel of 16, 1.5 px either side of the middle.
-- The eyes are bigger: 0.75 px in radius at 16, where the logo's would be 0.6.
+- The head is bigger: 1.12 times the logo's, in the same wool. The face is what a person recognizes.
+- The eyes are bigger: 0.8 px in radius at 16, where the logo's would be 0.6.
 - The outline is firmer: 3.8 sheep units, where the logo's is 3.
 
 **At 16** the wool is the same, with an outline of 4.2, and the face is `FACE16`: each eye is one white pixel, and the
-ears' tips sit one row below the brow, which is the droop.
+ears' tips sit one row below the brow, which is the droop. The jaw is long, with crisp sides: gray pixels down the
+cheeks look like a smear.
 
 **Soft wool, sharp face.** The wool is left to the renderer, because its soft edge is what makes it read as wool. The
 face is placed by hand, because its eyes have to match exactly.
@@ -39,8 +41,8 @@ face is placed by hand, because its eyes have to match exactly.
 
 1. **It is the same Charlie,** corrected for size: the 12 uneven humps, the calm, the mood.
 2. **The eyes come first:** two, matching, clear at 16.
-3. **White wool before a heavy outline.** A small face in a lot of wool is the likeness, and on a dark tab the white is
-   all there is to see: the outline disappears into it.
+3. **An unbroken ring of white wool around the face.** A small face in a lot of wool is the likeness, so neither the
+   head nor the outline grows into it. On a dark tab the white is all there is to see: the outline disappears.
 4. **It stands on nothing:** no square or circle behind it, so it works on light and dark tabs alike.
 5. **It is judged at its real size,** on a light and a dark tab, at 1x and at 2x. Zoomed in, a sharper drawing always
    looks better, and is often less like Charlie.
@@ -74,7 +76,9 @@ measured. Not checked: Windows at 125% or 150%, where a tab's icon is 20 or 24 p
 - **The logo scaled down:** the first table.
 - **A second drawing of the sheep,** with 10 even humps, a heavier outline and longer ears: sharper, and no longer
   Charlie. Even humps look like a cookie cutter, and long ears look tired.
-- **Bigger eyes** (a masked robber), **deep humps** (a daisy), **a deeper forehead** (angry eyebrows), **ears that hang
+- **A head of 1.25 times or more:** the ears reach the outline and split the wool into a cap and a beard. At 1.4 the
+  face is a dark mask, and on a dark tab the sheep starts to disappear.
+- **Much bigger eyes** (a masked robber), **deep humps** (a daisy), **a deeper forehead** (angry eyebrows), **ears that hang
   down** (a dog).
 - **The wool placed by hand at 16:** a blocky clover.
 - **One SVG that changes its drawing with a media query:** Chrome doesn't apply it to a tab's icon, and inside an image

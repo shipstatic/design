@@ -39,15 +39,16 @@ const logoMark = (id, attrs = '') =>
 
 // ============================================================
 // THE FAVICON: the same sheep, corrected for its size (FAVICON.md). Drawn on a square of 16 units, one a pixel in a tab:
-// the wool fills the square, each eye is centered on a pixel, and the outline and the eyes are a little bolder.
+// the wool fills the square, each eye is centered on a pixel, and the head, the eyes and the outline are a little bigger.
 // ============================================================
-const FAVICON = { line: 3.8, line16: 4.2, eye: { x: 1.5, y: 8.5, r: 0.75 } };   // lines in sheep units (the logo's is LINE), the eye in pixels
+const FAVICON = { head: 1.12, line: 3.8, line16: 4.2, eye: { x: 1.5, y: 8.5, r: 0.8 } };   // the head against the logo's, lines in sheep units (the logo's is LINE), the eye in pixels
 // The face at 16 px, from row 5: the left half, mirrored. # is Ink, 1 to 9 Ink in tenths over the wool, o an eye.
 const FACE16 = [
   '     321',   // the forehead wool
   '   3###8',   // the brow, dipping in the middle
   '   #6###',   // the ears' tips, a row lower: the droop
   '     #o#',
+  '     ###',
   '     ###',
   '     6##',
   '      58',   // the chin
@@ -59,9 +60,9 @@ function favicon(px = 32, id = 'fav') {
   const pixel = (c, col, row) => (c === ' ' ? '' : `<rect x="${col}" y="${row + 5}" width="1" height="1" fill="${c === 'o' ? W : INK}"${c > '0' && c <= '9' ? ` fill-opacity="0.${c}"` : ''}/>`);
   const face = () => `<g shape-rendering="crispEdges">${FACE16.map((half, row) => [...half, ...[...half].reverse()].map((c, col) => pixel(c, col, row)).join('')).join('')}</g>`;
   const drawn = () => {
-    const at = f2(x / k / HS), wide = f2(r / k / HS), was = f2(EYES.r);
+    const grown = k * FAVICON.head, at = f2(x / grown / HS), wide = f2(r / grown / HS), was = f2(EYES.r);
     const eyes = sized('small', () => head(id)).replaceAll(`cx="-${f2(EYES.x)}"`, `cx="-${at}"`).replaceAll(`cx="${f2(EYES.x)}"`, `cx="${at}"`).replaceAll(`rx="${was}" ry="${was}"`, `rx="${wide}" ry="${wide}"`);
-    return `<g transform="translate(8 ${y}) scale(${k.toFixed(5)}) translate(0 ${f2(-HEAD_BASE - HS * EYES.y)})">${eyes}</g>`;
+    return `<g transform="translate(8 ${y}) scale(${grown.toFixed(5)}) translate(0 ${f2(-HEAD_BASE - HS * EYES.y)})">${eyes}</g>`;
   };
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">${wool}${small ? face() : drawn()}</svg>`;
 }

@@ -102,6 +102,12 @@ it('the favicon holds one picture a size, and the one for a tab has the face pla
   expect([at(6, 8), at(9, 8)], 'the eyes').toEqual([white, white]);
   expect([at(5, 8), at(7, 8), at(8, 8), at(10, 8)], 'around them').toEqual([ink, ink, ink, ink]);
   expect([at(3, 7), at(12, 7)], 'the ears’ tips').toEqual([ink, ink]);
+  expect([at(5, 10), at(10, 10), at(7, 11), at(4, 10)], 'the jaw, and white beside it').toEqual([
+    ink,
+    ink,
+    ink,
+    white,
+  ]);
   expect(at(0, 0)[3], 'the corner').toBe(0);
   // On a retina screen each eye is four whole pixels, the same on both sides.
   const retina = pixels(pictures[1]);
@@ -113,8 +119,10 @@ it('the favicon is hand-placed at 16 and the vector at every other size', () => 
   expect(favicon()).not.toContain('<rect x="6"');
   expect(favicon()).toBe(favicon(48));
   expect(favicon()).toContain('stroke-width="3.8"');
-  for (const cx of ['-6.69', '6.69'])
+  expect(favicon(), 'the wool').toContain('translate(8 8) scale(0.20378)');
+  expect(favicon(), 'the head, 1.12 times').toContain('translate(8 8.5) scale(0.22823)');
+  for (const cx of ['-5.97', '5.97'])
     expect(favicon()).toContain(
-      `<ellipse cx="${cx}" cy="3.40" rx="3.35" ry="3.35" fill="#FFFFFF"/>`,
+      `<ellipse cx="${cx}" cy="3.40" rx="3.19" ry="3.19" fill="#FFFFFF"/>`,
     );
 });
