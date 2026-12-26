@@ -4,9 +4,8 @@ Claude Code instructions for this package.
 
 ## Package Identity
 
-`@shipstatic/design` is ShipStatic's design as files a site uses: the look, Charlie, the icons, the logo
-and the fonts, in one package with one version. The brand book decides; this package is the one home of what it decided,
-and no site keeps a copy in its repository: its build takes the files from here.
+`@shipstatic/design` is ShipStatic's design as files a site uses. The brand book decides; this package is the one home
+of what it decided, and no site keeps a copy in its repository: its build takes the files from here.
 
 | File | What it owns |
 |---|---|
@@ -31,8 +30,7 @@ Charlie's own, which would give one design two versions to keep together.
 **Three licenses, one `LICENSE`:** the stylesheet is MIT, Charlie, the logo and the icons are all rights
 reserved, the fonts are OFL. A new file goes under one of them there.
 
-**Maturity:** pre-release, on `beta`. **Branches:** `development` publishes prereleases to `beta`; a stable version
-publishes to `latest` from `main` only.
+**Maturity:** pre-release, on `beta`.
 
 ## Charlie on a page
 
@@ -50,8 +48,7 @@ publishes to `latest` from `main` only.
 
 **Tailwind source, never compiled here.** The site's own Tailwind compiles it: `@theme` is what creates `bg-coral` and
 `rounded-xl` in the site, `initial` can clear Tailwind's palette only beside it, and a site emits only what its pages
-use. So the file in the tarball is the file reviewed and tested, with no build step, as `tailwindcss` ships its own
-`theme.css` and shadcn its `tailwind.css`.
+use. `tailwindcss` ships its own `theme.css` the same way, and shadcn its `tailwind.css`.
 
 **It brings the typography plugin** (`@plugin`, a dependency of this package), since `prose` is built on it: a site
 installs and names nothing more.
@@ -100,9 +97,8 @@ Five parts, in this order (the file's header lists them):
   inside it. A field is a button's 48 px. The three headlines grow together from 360 px to 1280 px, with `clamp()`.
 - **The browser owns no state:** everything you can click shows the hand, a link from the browser and the rest from
   the base (a button, an input that is one, a file picker's button, a summary), while one that can't be pressed keeps
-  the arrow; a press
-  shows on every device (`:active`), a hover only where there is one; a
-  disabled button is at half opacity; selected words are Ink on Coral; a checkbox, a radio and a slider take the
+  the arrow; a press shows on every device (`:active`), a hover only where there is one; a disabled button is at half
+  opacity; selected words are Ink on Coral; a checkbox, a radio and a slider take the
   action's color (`accent-color`); a text area grows with its words.
 
 ## What belongs here
@@ -114,7 +110,7 @@ declares it itself.
 
 ## Changing it
 
-A change to a value, a role, a piece, Charlie or an icon is a change to the brand first: the brand decides, then this file changes,
+A change to a value, a role, a piece, Charlie or an icon is a change to the brand first: the brand decides, then this
 package changes, with its test. Never add a color, a shadow or a piece the brand hasn't decided.
 
 **`public/` is drawn, never edited:** `pnpm draw` makes it from `logo.js`, and a test holds its SVGs to the code. The
@@ -132,13 +128,10 @@ code that draws it. `tests/charlie.test.js` runs `charlie.js` on a page and coun
 `tests/icons.test.js` loads the scripts by the package's name, as a site does.
 
 `tests/theme.test.js` compiles the stylesheet with Tailwind's own CLI, from a page that imports the package by name
-as a site does, and asserts the compiled rules: the palette's values, what is cleared, the roles and the three
-grounds, the corners, the measures and the headline scale, that a piece is emitted only when a page uses it and gives
-way to a utility beside it, the states, an address's weight on each ground, Tailwind's own font, transition and
-border, the hand on everything you can click, the pen's width, the nested states with no components layer, the three kinds of variable, and the dark
-variant. It then resolves each theme's roles to the colors they end on and measures every pair a person reads: words
-and labels at 4.5:1 or more, the pen at 3:1 against a card, a visible hover on both kinds of button, and a label
-apart from the Tint, in light and in dark. Each expected value and threshold is written as a literal.
+as a site does, and asserts the compiled rules. It then resolves each theme's roles to the colors they end on and
+measures every pair a person reads, in light and in dark: words and labels at 4.5:1 or more, the pen at 3:1 against a
+card, a visible hover on both kinds of button, and a label apart from the Tint. Write each expected value and threshold
+as a literal, never read from the stylesheet.
 
 ```bash
 pnpm test:ci        # the suite
