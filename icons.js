@@ -87,6 +87,7 @@ const ICONS = {
   mail:     { name: 'Email', group: 'account', d: [rect(2, 4, 20, 16), p('M22 8l-8.9 5.6a2 2 0 0 1-2.2 0L2 8')] },
   settings: { name: 'Settings', group: 'account', d: [c(6, 7, 3), p('M10 7h11'), c(18, 17, 3), p('M14 17H3')] },
   tools:    { name: 'Tools', group: 'account', d: [p('M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z')] },
+  admin:    { name: 'Admin', group: 'account', d: [rect(2, 6, 20, 8, 2), p('M7 3v3'), p('M17 3v3'), p('M7 14v7'), p('M17 14v7'), p('M2.59 6.59 10 14'), p('M8 6l8 8'), p('M14 6l7.41 7.41')] },
   code:     { name: 'For developers', group: 'account', d: [p('M8 3a3 3 0 0 0-3 3v3.5A2.5 2.5 0 0 1 2.5 12 2.5 2.5 0 0 1 5 14.5V18a3 3 0 0 0 3 3'), p('M16 3a3 3 0 0 1 3 3v3.5a2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0-2.5 2.5V18a3 3 0 0 1-3 3')] },
   experiment: { name: 'Experiment', group: 'account', d: [p('M10 2v7l-5.3 9a2.7 2.7 0 0 0 2.3 4h10a2.7 2.7 0 0 0 2.3-4L14 9V2'), p('M8 2h8'), p('M6.5 15h11')] },
   language: { name: 'Language', group: 'account', d: [p('M5 8l6 6'), p('M4 14l6-6 2-3'), p('M2 5h12'), p('M7 2h1'), p('M22 22l-5-10-5 10'), p('M14 18h6')] },

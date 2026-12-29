@@ -57,6 +57,7 @@ export type IconName =
   | 'mail'
   | 'settings'
   | 'tools'
+  | 'admin'
   | 'code'
   | 'experiment'
   | 'language'
