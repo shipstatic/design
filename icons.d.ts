@@ -1,6 +1,7 @@
 // The types of the icon set, `icons.js`.
 export type IconName =
   | 'online'
+  | 'deployment'
   | 'upload'
   | 'download'
   | 'site'

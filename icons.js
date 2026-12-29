@@ -25,6 +25,7 @@ const rays = (() => { let d = ''; for (let i = 0; i < 8; i++) { const a = i * Ma
 const ICONS = {
   // Putting things online
   online:   { name: 'Put it online', group: 'flow', d: [p('M7.25 10H7a3 3 0 0 0-3 3v4.5a3 3 0 0 0 3 3h5.5a3 3 0 0 0 3-3V13a3 3 0 0 0-3-3h-.25'), p('M9.75 15V2.75'), p('M6.5 6l3.25-3.25L13 6'), p('M17.5 4.75l3 1.75-2.75 1.75 3 1.75')] },
+  deployment: { name: 'Deployment', group: 'flow', d: [rect(3, 8, 18, 12.5, 3), p('M5.75 4h12.5')] },
   upload:   { name: 'Upload', group: 'flow', d: [p('M12 14.5V3.5'), p('M7.5 8L12 3.5 16.5 8'), TRAY] },
   download: { name: 'Download', group: 'flow', d: [p('M12 3.5v11'), p('M7.5 10l4.5 4.5 4.5-4.5'), TRAY] },
   site:     { name: 'Site', group: 'flow', d: [rect(3, 4.5, 18, 15, 4), p('M3 10h18'), dot(6.75, 7.25, 1), dot(9.75, 7.25, 1)] },
