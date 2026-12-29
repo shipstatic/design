@@ -90,5 +90,6 @@ out of sight, in a hidden tab, or alone for 30 seconds.
 
 ## License
 
-The stylesheet is MIT. Charlie, the logo and the icons are ShipStatic's own, all rights reserved. The fonts are under the SIL Open
-Font License. `LICENSE` has the terms.
+The stylesheet is MIT. Charlie, the logo and the icons are ShipStatic's own, all rights reserved; most of the icons are
+changed from [Lucide](https://lucide.dev)'s, whose notice is kept. The fonts are under the SIL Open Font License.
+`LICENSE` has the terms.

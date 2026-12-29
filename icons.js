@@ -1,105 +1,103 @@
 // ============================================================
 // icons.js • the ShipStatic icons
-// The one definition of the icon set: every icon as SVG elements on a 24-unit grid, drawn with Charlie's weight (a
-// heavier line, rounder corners and fuller shapes than the common default).
+// The one definition of the icon set: every icon as SVG elements, drawn to Lucide's rules so an icon works at any size:
+// a 24-unit grid with 1 unit of padding, a 2.25-unit line (Lucide's is 2), whole numbers for the straight lines, 4 units from
+// one line's middle to the next. Most drawings are Lucide's with our rounder corners (lucide.dev, its notice is in LICENSE); a few are our own.
 //
 //   import { icon } from '@shipstatic/design/icons.js';
 //
-//   icon(id, px)     the icon as an <svg>, px wide, in the text color around it (currentColor), with the line weight
-//                    for its size: 2.5 units at 16 px, 2.25 at 20, 2 at 24, 1.75 at 32 and up. Its classes are
+//   icon(id, px)     the icon as an <svg>, px wide, in the text color around it (currentColor). Its classes are
 //                    Tailwind's own, written whole so a site's Tailwind finds them: shrink-0 holds its size in a
 //                    row, and animate-spin turns the loader. A site's own classes come third, and join them
 //   ICONS            every icon: { name, group, d (its SVG elements), spin (the loader turns) }
-//   ICON_STROKE(px)  the line weight, in grid units, at a size
+//   ICON_STROKE      the line, in grid units, at every size: it scales with the icon, so CSS may resize one
 // ============================================================
 const p = (d) => `<path d="${d}"/>`;
 const c = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
-const rect = (x, y, w, h, r = 2.5) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
-const dot = (x, y, r = 1.2) => `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" stroke="none"/>`;
-const RING = c(12, 12, 9);                    // the circle keyline: 18 across on the line, 20 with the ink
-const TRAY = p('M4 15v2.5a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V15');
-const rays = (() => { let d = ''; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, s = Math.cos(a), n = Math.sin(a);
-  d += `M${(12 + 7.1 * s).toFixed(2)} ${(12 + 7.1 * n).toFixed(2)}L${(12 + 8.6 * s).toFixed(2)} ${(12 + 8.6 * n).toFixed(2)}`; } return p(d); })();
+const rect = (x, y, w, h, r = 4) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+const dot = (x, y, r = 0) => r ? `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor"/>` : p(`M${x} ${y}h.01`);   // the line's own width, or r wider: it grows with the line
+const RING = c(12, 12, 10);
+const TRAY = p('M21 15v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-2');
 
 // name: what the icon means, in our words • group: where it sits in the set
 const ICONS = {
   // Putting things online
-  online:   { name: 'Put it online', group: 'flow', d: [p('M7.25 10H7a3 3 0 0 0-3 3v4.5a3 3 0 0 0 3 3h5.5a3 3 0 0 0 3-3V13a3 3 0 0 0-3-3h-.25'), p('M9.75 15V2.75'), p('M6.5 6l3.25-3.25L13 6'), p('M17.5 4.75l3 1.75-2.75 1.75 3 1.75')] },
-  deployment: { name: 'Deployment', group: 'flow', d: [rect(3, 8, 18, 12.5, 3), p('M5.75 4h12.5')] },
-  upload:   { name: 'Upload', group: 'flow', d: [p('M12 14.5V3.5'), p('M7.5 8L12 3.5 16.5 8'), TRAY] },
-  download: { name: 'Download', group: 'flow', d: [p('M12 3.5v11'), p('M7.5 10l4.5 4.5 4.5-4.5'), TRAY] },
-  site:     { name: 'Site', group: 'flow', d: [rect(3, 4.5, 18, 15, 4), p('M3 10h18'), dot(6.75, 7.25, 1), dot(9.75, 7.25, 1)] },
-  folder:   { name: 'Folder', group: 'flow', d: [p('M3 8a3 3 0 0 1 3-3h3.1a2 2 0 0 1 1.6.8L12 7.5h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z')] },
-  image:    { name: 'Image', group: 'flow', d: [rect(3, 4.5, 18, 15, 4), c(8.75, 9.75, 1.75), p('M3.4 16.6L8.5 12l4.25 3.75 2.75-2.5 4.8 4.1')] },
-  link:     { name: 'Link', group: 'flow', d: [p('M10 13.75a4.5 4.5 0 0 0 6.36 0l3-3a4.5 4.5 0 0 0-6.36-6.36l-1.25 1.25'), p('M14 10.25a4.5 4.5 0 0 0-6.36 0l-3 3a4.5 4.5 0 0 0 6.36 6.36l1.25-1.25')] },
-  copy:     { name: 'Copy', group: 'flow', d: [rect(8.5, 8.5, 12.5, 12.5, 3.5), p('M15.5 8.5V6.5a3 3 0 0 0-3-3H6.5a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h2')] },
-  external: { name: 'Open', group: 'flow', d: [p('M13.5 3.5h7v7'), p('M20.5 3.5l-8.75 8.75'), p('M18 14v3.5a3 3 0 0 1-3 3H6.5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3H10')] },
-  redirect: { name: 'Redirect', group: 'flow', d: [p('M3.5 6h5a4 4 0 0 1 4 4v3.5a4 4 0 0 0 4 4h4'), p('M16.75 13.75l3.75 3.75-3.75 3.75')] },
-  share:    { name: 'Share', group: 'flow', d: [p('M10 4.5H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3'), p('M9 14.5V13a5 5 0 0 1 5-5h6.5'), p('M17 4.5L20.5 8 17 11.5')] },
-  qr:       { name: 'QR code', group: 'flow', d: [rect(3, 3, 7, 7, 2.25), rect(14, 3, 7, 7, 2.25), rect(3, 14, 7, 7, 2.25), dot(6.5, 6.5, 0.95), dot(17.5, 6.5, 0.95), dot(6.5, 17.5, 0.95), dot(15, 15, 1.25), dot(20, 15, 1.25), dot(17.5, 20, 1.25)] },
-  domain:   { name: 'Domain', group: 'flow', d: [RING, p('M3 12h18'), p('M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z')] },
-  agent:    { name: 'Agent', group: 'flow', d: [p('M7 17h-.5A3.5 3.5 0 0 1 3 13.5V7a3.5 3.5 0 0 1 3.5-3.5h11A3.5 3.5 0 0 1 21 7v6.5a3.5 3.5 0 0 1-3.5 3.5h-6L7 20.5z'), p('M7.75 7.75l2.5 2.5-2.5 2.5'), p('M13 12.75h3.5')] },
-  offline:  { name: 'Offline', group: 'flow', d: [p('M8.5 3h4.5l5.5 5.5v9a3 3 0 0 1-3 3H8.5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z'), p('M12.75 3.25V7a1.75 1.75 0 0 0 1.75 1.75h3.75'), p('M3.5 3.5l17 17')] },
+  online:   { name: 'Put it online', group: 'flow', d: [p('M13 2L8 9h8l-5 7'), TRAY] },
+  deployment: { name: 'Deployment', group: 'flow', d: [rect(3, 10, 18, 12), p('M5 6h14'), p('M7 2h10')] },
+  upload:   { name: 'Upload', group: 'flow', d: [p('M12 3v12'), p('M7 8l5-5 5 5'), TRAY] },
+  download: { name: 'Download', group: 'flow', d: [p('M12 3v12'), p('M7 10l5 5 5-5'), TRAY] },
+  site:     { name: 'Site', group: 'flow', d: [rect(2, 4, 20, 16), p('M2 9h20'), p('M10 4v5')] },
+  folder:   { name: 'Folder', group: 'flow', d: [p('M2 7a4 4 0 0 1 4-4h2a3 3 0 0 1 2.5 1.34L11.6 6H18a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z')] },
+  image:    { name: 'Image', group: 'flow', d: [rect(3, 3, 18, 18, 5), c(9, 9, 2), p('M21 15l-3.09-3.09a2 2 0 0 0-2.82 0L6.5 20.5')] },
+  link:     { name: 'Link', group: 'flow', d: [p('M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'), p('M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71')] },
+  copy:     { name: 'Copy', group: 'flow', d: [rect(8, 8, 14, 14), p('M4 15.5A4 4 0 0 1 2 12V6a4 4 0 0 1 4-4h6a4 4 0 0 1 3.5 2')] },
+  external: { name: 'Open', group: 'flow', d: [p('M15 3h6v6'), p('M10 14L21 3'), p('M18 13v4a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4h4')] },
+  redirect: { name: 'Redirect', group: 'flow', d: [p('M3 6h5a4 4 0 0 1 4 4v4a4 4 0 0 0 4 4h5'), p('M17 14l4 4-4 4')] },
+  share:    { name: 'Share', group: 'flow', d: [p('M4 12v6a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-6'), p('M16 6l-4-4-4 4'), p('M12 2v13')] },
+  qr:       { name: 'QR code', group: 'flow', d: [rect(3, 3, 6, 6, 2), rect(15, 3, 6, 6, 2), rect(3, 15, 6, 6, 2), dot(15, 15), dot(21, 15), dot(18, 18), dot(15, 21), dot(21, 21)] },
+  domain:   { name: 'Domain', group: 'flow', d: [RING, p('M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'), p('M2 12h20')] },
+  agent:    { name: 'Agent', group: 'flow', d: [p('M21 15a4 4 0 0 1-4 4h-5l-5 3v-3a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z'), p('M8 8l3 3-3 3'), p('M14 14h2')] },
+  offline:  { name: 'Offline', group: 'flow', d: [p('M14 2H8a4 4 0 0 0-4 4v12a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4V8z'), p('M9 12l6 6'), p('M15 12l-6 6')] },
 
   // Status
-  live:     { name: 'Live, done', group: 'status', d: [RING, p('M7.75 12.25l2.75 2.75 5.75-5.75')] },
-  pending:  { name: 'Pending', group: 'status', d: [RING, p('M12 7v5l3.25 2')] },
-  paused:   { name: 'Paused', group: 'status', d: [RING, p('M9.75 9v6'), p('M14.25 9v6')] },
-  alert:    { name: 'Needs you', group: 'status', d: [p('M10.05 4.15a2.25 2.25 0 0 1 3.9 0l7.25 12.6a2.25 2.25 0 0 1-1.95 3.37H4.75a2.25 2.25 0 0 1-1.95-3.37z'), p('M12 9.25v3.75'), dot(12, 16.6, 1.3)] },
-  help:     { name: 'Help', group: 'status', d: [RING, p('M9.25 9.5a2.85 2.85 0 1 1 3.9 2.65c-.75.3-1.15.9-1.15 1.6v.25'), dot(12, 17.1, 1.3)] },
+  live:     { name: 'Live, done', group: 'status', d: [RING, p('M8 12l3 3 5-5')] },
+  pending:  { name: 'Pending', group: 'status', d: [RING, p('M12 6v6l4 2')] },
+  paused:   { name: 'Paused', group: 'status', d: [RING, p('M10 9v6'), p('M14 9v6')] },
+  alert:    { name: 'Needs you', group: 'status', d: [p('M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'), p('M12 9v4'), dot(12, 17)] },
+  help:     { name: 'Help', group: 'status', d: [RING, p('M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'), dot(12, 17)] },
   loader:   { name: 'Loading', group: 'status', spin: true, d: [p('M12 3a9 9 0 1 1-9 9')] },
   circle:   { name: 'Empty', group: 'status', d: [RING] },
-  calendar: { name: 'Date', group: 'status', d: [rect(3, 5, 18, 15.5, 4), p('M3 10.5h18'), p('M8 3v4'), p('M16 3v4')] },
-  signal:   { name: 'Signal', group: 'status', d: [dot(12, 12, 2), p('M8 16a5.65 5.65 0 0 1 0-8'), p('M16 8a5.65 5.65 0 0 1 0 8'), p('M5 19a9.9 9.9 0 0 1 0-14'), p('M19 5a9.9 9.9 0 0 1 0 14')] },
+  calendar: { name: 'Date', group: 'status', d: [rect(3, 4, 18, 18, 5), p('M3 10h18'), p('M8 2v4'), p('M16 2v4')] },
+  signal:   { name: 'Signal', group: 'status', d: [dot(12, 12, 1), p('M7.76 16.24a6 6 0 0 1 0-8.48'), p('M16.24 7.76a6 6 0 0 1 0 8.48'), p('M4.93 19.07a10 10 0 0 1 0-14.14'), p('M19.07 4.93a10 10 0 0 1 0 14.14')] },
 
   // Actions
-  check:    { name: 'Done', group: 'action', d: [p('M4.5 12.75l4.75 4.75L19.5 7.25')] },
+  check:    { name: 'Done', group: 'action', d: [p('M20 6L9 17l-5-5')] },
   close:    { name: 'Close', group: 'action', d: [p('M6 6l12 12'), p('M18 6L6 18')] },
-  plus:     { name: 'Add', group: 'action', d: [p('M12 4.5v15'), p('M4.5 12h15')] },
-  trash:    { name: 'Delete', group: 'action', d: [p('M3.5 6.5h17'), p('M9 6.5V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5'), p('M5.75 6.5l.8 11.4A2.75 2.75 0 0 0 9.3 20.5h5.4a2.75 2.75 0 0 0 2.75-2.6l.8-11.4'), p('M12 10.5v5.5')] },
-  search:   { name: 'Search', group: 'action', d: [c(10.5, 10.5, 7), p('M16 16l4.5 4.5')] },
-  refresh:  { name: 'Try again', group: 'action', d: [p('M3.5 12a8.5 8.5 0 0 1 14.75-5.75L20.5 8.5'), p('M20.5 3.5v5h-5'), p('M20.5 12a8.5 8.5 0 0 1-14.75 5.75L3.5 15.5'), p('M3.5 20.5v-5h5')] },
-  undo:     { name: 'Undo', group: 'action', d: [p('M8.5 13.5L4 9l4.5-4.5'), p('M4 9h10a5.5 5.5 0 0 1 0 11h-3')] },
-  tag:      { name: 'Label', group: 'action', d: [p('M3.5 11.75V6A2.5 2.5 0 0 1 6 3.5h5.75a2.5 2.5 0 0 1 1.77.73l7.25 7.25a2.5 2.5 0 0 1 0 3.54l-5.75 5.75a2.5 2.5 0 0 1-3.54 0l-7.25-7.25a2.5 2.5 0 0 1-.73-1.77z'), dot(8.25, 8.25, 1.4)] },
-  more:     { name: 'More', group: 'action', d: [dot(5, 12, 1.75), dot(12, 12, 1.75), dot(19, 12, 1.75)] },
-  morev:    { name: 'More, upright', group: 'action', d: [dot(12, 5, 1.75), dot(12, 12, 1.75), dot(12, 19, 1.75)] },
-  logout:   { name: 'Log out', group: 'action', d: [p('M9.5 20.5H7A3.5 3.5 0 0 1 3.5 17V7A3.5 3.5 0 0 1 7 3.5h2.5'), p('M15.5 16.5L20 12l-4.5-4.5'), p('M20 12H9.5')] },
+  plus:     { name: 'Add', group: 'action', d: [p('M12 5v14'), p('M5 12h14')] },
+  trash:    { name: 'Delete', group: 'action', d: [p('M3 6h18'), p('M8 6V5a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1'), p('M19 6v12a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V6'), p('M10 11v6'), p('M14 11v6')] },
+  search:   { name: 'Search', group: 'action', d: [c(11, 11, 8), p('M21 21l-4.3-4.3')] },
+  refresh:  { name: 'Try again', group: 'action', d: [p('M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8'), p('M21 3v5h-5'), p('M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16'), p('M8 16H3v5')] },
+  undo:     { name: 'Undo', group: 'action', d: [p('M9 14L4 9l5-5'), p('M4 9h10.5a5.5 5.5 0 0 1 0 11H11')] },
+  tag:      { name: 'Label', group: 'action', d: [p('M12.59 2.59A2 2 0 0 0 11.17 2H6a4 4 0 0 0-4 4v5.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z'), dot(7.5, 7.5, 0.5)] },
+  more:     { name: 'More', group: 'action', d: [dot(5, 12, 1), dot(12, 12, 1), dot(19, 12, 1)] },
+  morev:    { name: 'More, upright', group: 'action', d: [dot(12, 5, 1), dot(12, 12, 1), dot(12, 19, 1)] },
+  logout:   { name: 'Log out', group: 'action', d: [p('M9 21H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h2'), p('M16 17l5-5-5-5'), p('M21 12H9')] },
 
   // Moving around
   down:     { name: 'Down', group: 'nav', d: [p('M6 9l6 6 6-6')] },
   up:       { name: 'Up', group: 'nav', d: [p('M6 15l6-6 6 6')] },
   left:     { name: 'Back', group: 'nav', d: [p('M15 6l-6 6 6 6')] },
   right:    { name: 'Next', group: 'nav', d: [p('M9 6l6 6-6 6')] },
-  updown:   { name: 'Choose', group: 'nav', d: [p('M7.5 9.5L12 5l4.5 4.5'), p('M7.5 14.5L12 19l4.5-4.5')] },
-  panel:    { name: 'Side panel', group: 'nav', d: [rect(3, 4, 18, 16, 4), p('M9.5 4v16')] },
-  list:     { name: 'List view', group: 'nav', d: [p('M9.5 6h11'), p('M9.5 12h11'), p('M9.5 18h11'), dot(4.5, 6, 1.5), dot(4.5, 12, 1.5), dot(4.5, 18, 1.5)] },
-  grid:     { name: 'Grid view', group: 'nav', d: [rect(3, 3, 7, 7, 2.25), rect(14, 3, 7, 7, 2.25), rect(3, 14, 7, 7, 2.25), rect(14, 14, 7, 7, 2.25)] },
-  explore:  { name: 'Explore', group: 'nav', d: [RING, p('M15.75 8.25l-2.1 5.4-5.4 2.1 2.1-5.4z')] },
-  overview: { name: 'Overview', group: 'nav', d: [rect(3.5, 3.5, 17, 17, 4), p('M3.5 9.75h17'), p('M10.75 9.75v10.75')] },
-  menu:     { name: 'Menu', group: 'nav', d: [p('M4 6.5h16'), p('M4 12h16'), p('M4 17.5h16')] },
-  activity: { name: 'Activity', group: 'nav', d: [p('M5.5 20v-5'), p('M12 20V4'), p('M18.5 20v-9.5')] },
+  updown:   { name: 'Choose', group: 'nav', d: [p('M7 9l5-5 5 5'), p('M7 15l5 5 5-5')] },
+  panel:    { name: 'Side panel', group: 'nav', d: [rect(3, 3, 18, 18, 5), p('M9 3v18')] },
+  list:     { name: 'List view', group: 'nav', d: [p('M8 6h13'), p('M8 12h13'), p('M8 18h13'), dot(3, 6), dot(3, 12), dot(3, 18)] },
+  grid:     { name: 'Grid view', group: 'nav', d: [rect(3, 3, 7, 7, 2), rect(14, 3, 7, 7, 2), rect(3, 14, 7, 7, 2), rect(14, 14, 7, 7, 2)] },
+  explore:  { name: 'Explore', group: 'nav', d: [RING, p('M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z')] },
+  overview: { name: 'Overview', group: 'nav', d: [rect(3, 3, 7, 9, 2), rect(14, 3, 7, 5, 2), rect(14, 12, 7, 9, 2), rect(3, 16, 7, 5, 2)] },
+  menu:     { name: 'Menu', group: 'nav', d: [p('M4 6h16'), p('M4 12h16'), p('M4 18h16')] },
+  activity: { name: 'Activity', group: 'nav', d: [p('M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2')] },
 
   // Account and settings
-  user:     { name: 'Person', group: 'account', d: [c(12, 7.5, 4), p('M5 20.5v-1a4.5 4.5 0 0 1 4.5-4.5h5a4.5 4.5 0 0 1 4.5 4.5v1')] },
-  members:  { name: 'Members', group: 'account', d: [c(9, 7.5, 3.5), p('M2.5 20.5v-.5a4.5 4.5 0 0 1 4.5-4.5h4a4.5 4.5 0 0 1 4.5 4.5v.5'), p('M16 4.25a3.5 3.5 0 0 1 0 6.5'), p('M18.5 15.6a4.5 4.5 0 0 1 3 4.25v.65')] },
-  account:  { name: 'Account', group: 'account', d: [RING, c(12, 9.25, 3), p('M6.6 18.25a6.75 6.75 0 0 1 10.8 0')] },
-  lock:     { name: 'Password', group: 'account', d: [rect(4.5, 10, 15, 10.5, 3.5), p('M8 10V7.5a4 4 0 0 1 8 0V10'), p('M12 14v2.5')] },
-  key:      { name: 'Token, API key', group: 'account', d: [c(8, 15.75, 4.5), p('M11.25 12.5L20 3.75'), p('M16.5 7.25l2.5 2.5'), p('M13.75 10l1.75 1.75')] },
-  card:     { name: 'Plans, billing', group: 'account', d: [rect(2.5, 5, 19, 14, 4), p('M2.5 9.75h19'), p('M6.5 15h3.5')] },
-  mail:     { name: 'Email', group: 'account', d: [rect(2.5, 5, 19, 14, 4), p('M3.25 8.4L12 14l8.75-5.6')] },
-  settings: { name: 'Settings', group: 'account', d: [p('M3.5 7h9'), p('M18 7h2.5'), c(15.25, 7, 2.5), p('M3.5 17h2.5'), p('M11.5 17h9'), c(8.75, 17, 2.5)] },
-  tools:    { name: 'Tools', group: 'account', d: [p('M20.46 6.38A4.75 4.75 0 1 1 17.62 3.54L17.9 6.1z'), p('M12.65 11.35L4.5 19.5')] },
-  code:     { name: 'For developers', group: 'account', d: [p('M8.5 4H8a2.5 2.5 0 0 0-2.5 2.5v3c0 1.4-.9 2.5-2 2.5 1.1 0 2 1.1 2 2.5v3A2.5 2.5 0 0 0 8 20h.5'), p('M15.5 4h.5a2.5 2.5 0 0 1 2.5 2.5v3c0 1.4.9 2.5 2 2.5-1.1 0-2 1.1-2 2.5v3A2.5 2.5 0 0 1 16 20h-.5')] },
-  experiment: { name: 'Experiment', group: 'account', d: [p('M8.75 3.5h6.5'), p('M10 3.5v5L4.9 16.6a2.6 2.6 0 0 0 2.2 3.9h9.8a2.6 2.6 0 0 0 2.2-3.9L14 8.5v-5'), p('M7.5 14.75h9')] },
-  language: { name: 'Language', group: 'account', d: [p('M3 20.5l4.25-11.5 4.25 11.5'), p('M4.6 16.5h5.3'), p('M13.5 5.5h7.25'), p('M17.1 3.25v2.25'), p('M19.5 5.5c-.55 3.1-2.3 5.6-5 7.25'), p('M15.75 8.75c.9 1.75 2.5 3.1 4.75 4')] },
-  sun:      { name: 'Light', group: 'account', d: [c(12, 12, 4.25), rays] },
-  moon:     { name: 'Dark', group: 'account', d: [p('M20 14.5A8.5 8.5 0 1 1 9.5 4a6.75 6.75 0 0 0 10.5 10.5z')] },
+  user:     { name: 'Person', group: 'account', d: [c(12, 7, 4), p('M19 21v-1a5 5 0 0 0-5-5h-4a5 5 0 0 0-5 5v1')] },
+  members:  { name: 'Members', group: 'account', d: [c(9, 7, 4), p('M16 21v-1a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v1'), p('M16 3.13a4 4 0 0 1 0 7.75'), p('M22 21v-1a5 5 0 0 0-3-4.58')] },
+  account:  { name: 'Account', group: 'account', d: [RING, c(12, 9, 3), p('M6 20a6.5 6.5 0 0 1 12 0')] },
+  lock:     { name: 'Password', group: 'account', d: [rect(3, 11, 18, 11), p('M7 11V7a5 5 0 0 1 10 0v4')] },
+  key:      { name: 'Token, API key', group: 'account', d: [c(7.5, 15.5, 5.5), p('M21 2l-9.6 9.6'), p('M15.5 7.5l2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4')] },
+  card:     { name: 'Plans, billing', group: 'account', d: [rect(2, 5, 20, 14), p('M2 10h20'), p('M6 15h3')] },
+  mail:     { name: 'Email', group: 'account', d: [rect(2, 4, 20, 16), p('M22 8l-8.9 5.6a2 2 0 0 1-2.2 0L2 8')] },
+  settings: { name: 'Settings', group: 'account', d: [c(6, 7, 3), p('M10 7h11'), c(18, 17, 3), p('M14 17H3')] },
+  tools:    { name: 'Tools', group: 'account', d: [p('M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z')] },
+  code:     { name: 'For developers', group: 'account', d: [p('M8 3a3 3 0 0 0-3 3v3.5A2.5 2.5 0 0 1 2.5 12 2.5 2.5 0 0 1 5 14.5V18a3 3 0 0 0 3 3'), p('M16 3a3 3 0 0 1 3 3v3.5a2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0-2.5 2.5V18a3 3 0 0 1-3 3')] },
+  experiment: { name: 'Experiment', group: 'account', d: [p('M10 2v7l-5.3 9a2.7 2.7 0 0 0 2.3 4h10a2.7 2.7 0 0 0 2.3-4L14 9V2'), p('M8 2h8'), p('M6.5 15h11')] },
+  language: { name: 'Language', group: 'account', d: [p('M5 8l6 6'), p('M4 14l6-6 2-3'), p('M2 5h12'), p('M7 2h1'), p('M22 22l-5-10-5 10'), p('M14 18h6')] },
+  sun:      { name: 'Light', group: 'account', d: [c(12, 12, 4), p('M12 2v2'), p('M12 20v2'), p('M4.93 4.93l1.41 1.41'), p('M17.66 17.66l1.41 1.41'), p('M2 12h2'), p('M20 12h2'), p('M6.34 17.66l-1.41 1.41'), p('M19.07 4.93l-1.41 1.41')] },
+  moon:     { name: 'Dark', group: 'account', d: [p('M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z')] },
 };
 
-const ICON_STROKE = (px) => px <= 16 ? 2.5 : px <= 20 ? 2.25 : px <= 24 ? 2 : 1.75;
+const ICON_STROKE = 2.25;
 function icon(id, px = 24, classes = '') {
   const I = ICONS[id];
-  return `<svg class="${['shrink-0', I.spin && 'animate-spin', classes].filter(Boolean).join(' ')}" width="${px}" height="${px}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${ICON_STROKE(px)}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I.d.join('')}</svg>`;
+  return `<svg class="${['shrink-0', I.spin && 'animate-spin', classes].filter(Boolean).join(' ')}" width="${px}" height="${px}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${ICON_STROKE}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I.d.join('')}</svg>`;
 }
 
 export { ICON_STROKE, ICONS, icon };

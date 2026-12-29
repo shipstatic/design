@@ -68,5 +68,5 @@ export declare const ICONS: Record<
 >;
 /** The icon as an `<svg>`, `px` wide, in the color of the words around it; `classes` join its own. */
 export declare function icon(id: IconName, px?: number, classes?: string): string;
-/** The line weight, in grid units, at a size. */
-export declare function ICON_STROKE(px: number): number;
+/** The line, in grid units, at every size. */
+export declare const ICON_STROKE: number;

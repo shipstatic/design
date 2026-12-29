@@ -28,7 +28,8 @@ so `sideEffects` in `package.json` names it. Refused: a second, bundled copy for
 Charlie's own, which would give one design two versions to keep together.
 
 **Three licenses, one `LICENSE`:** the stylesheet is MIT, Charlie, the logo and the icons are all rights
-reserved, the fonts are OFL. A new file goes under one of them there.
+reserved, the fonts are OFL. It also carries Lucide's notice, which its drawings need. A new file goes under one of
+them there.
 
 **Maturity:** pre-release, on `beta`.
 
@@ -100,6 +101,18 @@ Five parts, in this order (the file's header lists them):
   the arrow; a press shows on every device (`:active`), a hover only where there is one; a disabled button is at half
   opacity; selected words are Ink on Coral; a checkbox, a radio and a slider take the
   action's color (`accent-color`); a text area grows with its words.
+
+## The icons
+
+**The set follows Lucide's rules, so an icon works at any size:** a 24-unit grid with 1 unit of padding, one line
+that scales with the icon, straight lines on whole numbers, and 4 units from one line's middle to the next. The line is
+2.25 units, a little heavier than Lucide's 2: it sits better beside a button's words at 600, and at 16 px it is 1.5 px,
+the product's pen. A site resizes an icon with CSS, or changes its line, and nothing falls out of step. Refused: 2.5,
+which doubles the gaps too small to see at 14 px, and a line that gets heavier as the icon gets smaller, which makes
+small icons louder than the words beside them.
+
+**What is ours is the shape:** corners of 4 or 5 units on a large box, and our own drawing where we have an idea of our
+own (`online`, `agent`). Everything else starts from Lucide's drawing, which is also where a missing icon comes from.
 
 ## What belongs here
 
