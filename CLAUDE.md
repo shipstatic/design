@@ -112,7 +112,7 @@ which doubles the gaps too small to see at 14 px, and a line that gets heavier a
 small icons louder than the words beside them.
 
 **What is ours is the shape:** corners of 4 or 5 units on a large box, and our own drawing where we have an idea of our
-own (`online`, `agent`). Everything else starts from Lucide's drawing, which is also where a missing icon comes from.
+own (`online`, `agent`, `deployment`). Everything else starts from Lucide's drawing, which is also where a missing icon comes from.
 
 ## What belongs here
 

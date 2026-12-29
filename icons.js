@@ -23,7 +23,7 @@ const TRAY = p('M21 15v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-2');
 const ICONS = {
   // Putting things online
   online:   { name: 'Put it online', group: 'flow', d: [p('M13 2L8 9h8l-5 7'), TRAY] },
-  deployment: { name: 'Deployment', group: 'flow', d: [rect(3, 10, 18, 12), p('M5 6h14'), p('M7 2h10')] },
+  deployment: { name: 'Deployment', group: 'flow', d: [rect(2, 8, 20, 13), p('M4 8.54V7a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 7v1.54')] },
   upload:   { name: 'Upload', group: 'flow', d: [p('M12 3v12'), p('M7 8l5-5 5 5'), TRAY] },
   download: { name: 'Download', group: 'flow', d: [p('M12 3v12'), p('M7 10l5 5 5-5'), TRAY] },
   site:     { name: 'Site', group: 'flow', d: [rect(2, 4, 20, 16), p('M2 9h20'), p('M10 4v5')] },
