@@ -78,8 +78,8 @@ const ICONS = {
   activity: { name: 'Activity', group: 'nav', d: [p('M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2')] },
 
   // Account and settings
-  user:     { name: 'Person', group: 'account', d: [c(12, 7, 4), p('M19 21v-1a5 5 0 0 0-5-5h-4a5 5 0 0 0-5 5v1')] },
-  members:  { name: 'Members', group: 'account', d: [c(9, 7, 4), p('M16 21v-1a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v1'), p('M16 3.13a4 4 0 0 1 0 7.75'), p('M22 21v-1a5 5 0 0 0-3-4.58')] },
+  user:     { name: 'Person', group: 'account', d: [c(12, 8, 5), p('M20 21a8 8 0 0 0-16 0')] },
+  members:  { name: 'Members', group: 'account', d: [c(10, 8, 5), p('M18 21a8 8 0 0 0-16 0'), p('M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3')] },
   account:  { name: 'Account', group: 'account', d: [RING, c(12, 9, 3), p('M6 20a6.5 6.5 0 0 1 12 0')] },
   lock:     { name: 'Password', group: 'account', d: [rect(3, 11, 18, 11), p('M7 11V7a5 5 0 0 1 10 0v4')] },
   key:      { name: 'Token, API key', group: 'account', d: [c(7.5, 15.5, 5.5), p('M21 2l-9.6 9.6'), p('M15.5 7.5l2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4')] },
