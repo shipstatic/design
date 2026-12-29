@@ -33,6 +33,7 @@ const ICONS = {
   link:     { name: 'Link', group: 'flow', d: [p('M10 13.75a4.5 4.5 0 0 0 6.36 0l3-3a4.5 4.5 0 0 0-6.36-6.36l-1.25 1.25'), p('M14 10.25a4.5 4.5 0 0 0-6.36 0l-3 3a4.5 4.5 0 0 0 6.36 6.36l1.25-1.25')] },
   copy:     { name: 'Copy', group: 'flow', d: [rect(8.5, 8.5, 12.5, 12.5, 3.5), p('M15.5 8.5V6.5a3 3 0 0 0-3-3H6.5a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h2')] },
   external: { name: 'Open', group: 'flow', d: [p('M13.5 3.5h7v7'), p('M20.5 3.5l-8.75 8.75'), p('M18 14v3.5a3 3 0 0 1-3 3H6.5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3H10')] },
+  redirect: { name: 'Redirect', group: 'flow', d: [p('M3.5 6h5a4 4 0 0 1 4 4v3.5a4 4 0 0 0 4 4h4'), p('M16.75 13.75l3.75 3.75-3.75 3.75')] },
   share:    { name: 'Share', group: 'flow', d: [p('M10 4.5H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3'), p('M9 14.5V13a5 5 0 0 1 5-5h6.5'), p('M17 4.5L20.5 8 17 11.5')] },
   qr:       { name: 'QR code', group: 'flow', d: [rect(3, 3, 7, 7, 2.25), rect(14, 3, 7, 7, 2.25), rect(3, 14, 7, 7, 2.25), dot(6.5, 6.5, 0.95), dot(17.5, 6.5, 0.95), dot(6.5, 17.5, 0.95), dot(15, 15, 1.25), dot(20, 15, 1.25), dot(17.5, 20, 1.25)] },
   domain:   { name: 'Domain', group: 'flow', d: [RING, p('M3 12h18'), p('M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z')] },
@@ -48,6 +49,7 @@ const ICONS = {
   loader:   { name: 'Loading', group: 'status', spin: true, d: [p('M12 3a9 9 0 1 1-9 9')] },
   circle:   { name: 'Empty', group: 'status', d: [RING] },
   calendar: { name: 'Date', group: 'status', d: [rect(3, 5, 18, 15.5, 4), p('M3 10.5h18'), p('M8 3v4'), p('M16 3v4')] },
+  signal:   { name: 'Signal', group: 'status', d: [dot(12, 12, 2), p('M8 16a5.65 5.65 0 0 1 0-8'), p('M16 8a5.65 5.65 0 0 1 0 8'), p('M5 19a9.9 9.9 0 0 1 0-14'), p('M19 5a9.9 9.9 0 0 1 0 14')] },
 
   // Actions
   check:    { name: 'Done', group: 'action', d: [p('M4.5 12.75l4.75 4.75L19.5 7.25')] },
@@ -72,6 +74,9 @@ const ICONS = {
   list:     { name: 'List view', group: 'nav', d: [p('M9.5 6h11'), p('M9.5 12h11'), p('M9.5 18h11'), dot(4.5, 6, 1.5), dot(4.5, 12, 1.5), dot(4.5, 18, 1.5)] },
   grid:     { name: 'Grid view', group: 'nav', d: [rect(3, 3, 7, 7, 2.25), rect(14, 3, 7, 7, 2.25), rect(3, 14, 7, 7, 2.25), rect(14, 14, 7, 7, 2.25)] },
   explore:  { name: 'Explore', group: 'nav', d: [RING, p('M15.75 8.25l-2.1 5.4-5.4 2.1 2.1-5.4z')] },
+  overview: { name: 'Overview', group: 'nav', d: [rect(3.5, 3.5, 17, 17, 4), p('M3.5 9.75h17'), p('M10.75 9.75v10.75')] },
+  menu:     { name: 'Menu', group: 'nav', d: [p('M4 6.5h16'), p('M4 12h16'), p('M4 17.5h16')] },
+  activity: { name: 'Activity', group: 'nav', d: [p('M5.5 20v-5'), p('M12 20V4'), p('M18.5 20v-9.5')] },
 
   // Account and settings
   user:     { name: 'Person', group: 'account', d: [c(12, 7.5, 4), p('M5 20.5v-1a4.5 4.5 0 0 1 4.5-4.5h5a4.5 4.5 0 0 1 4.5 4.5v1')] },
@@ -84,6 +89,7 @@ const ICONS = {
   settings: { name: 'Settings', group: 'account', d: [p('M3.5 7h9'), p('M18 7h2.5'), c(15.25, 7, 2.5), p('M3.5 17h2.5'), p('M11.5 17h9'), c(8.75, 17, 2.5)] },
   tools:    { name: 'Tools', group: 'account', d: [p('M20.46 6.38A4.75 4.75 0 1 1 17.62 3.54L17.9 6.1z'), p('M12.65 11.35L4.5 19.5')] },
   code:     { name: 'For developers', group: 'account', d: [p('M8.5 4H8a2.5 2.5 0 0 0-2.5 2.5v3c0 1.4-.9 2.5-2 2.5 1.1 0 2 1.1 2 2.5v3A2.5 2.5 0 0 0 8 20h.5'), p('M15.5 4h.5a2.5 2.5 0 0 1 2.5 2.5v3c0 1.4.9 2.5 2 2.5-1.1 0-2 1.1-2 2.5v3A2.5 2.5 0 0 1 16 20h-.5')] },
+  experiment: { name: 'Experiment', group: 'account', d: [p('M8.75 3.5h6.5'), p('M10 3.5v5L4.9 16.6a2.6 2.6 0 0 0 2.2 3.9h9.8a2.6 2.6 0 0 0 2.2-3.9L14 8.5v-5'), p('M7.5 14.75h9')] },
   language: { name: 'Language', group: 'account', d: [p('M3 20.5l4.25-11.5 4.25 11.5'), p('M4.6 16.5h5.3'), p('M13.5 5.5h7.25'), p('M17.1 3.25v2.25'), p('M19.5 5.5c-.55 3.1-2.3 5.6-5 7.25'), p('M15.75 8.75c.9 1.75 2.5 3.1 4.75 4')] },
   sun:      { name: 'Light', group: 'account', d: [c(12, 12, 4.25), rays] },
   moon:     { name: 'Dark', group: 'account', d: [p('M20 14.5A8.5 8.5 0 1 1 9.5 4a6.75 6.75 0 0 0 10.5 10.5z')] },
