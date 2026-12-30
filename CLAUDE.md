@@ -97,7 +97,7 @@ Five parts, in this order (the file's header lists them):
   scale is for a kit's own insides. A card, a panel and the drop zone share a 24 px inset, the panel's pen drawn
   inside it. A field is a button's 48 px. The three headlines grow together from 360 px to 1280 px, with `clamp()`.
 - **The browser owns no state:** everything you can click shows the hand, a link from the browser and the rest from
-  the base (a button, an input that is one, a file picker's button, a summary), while one that can't be pressed keeps
+  the base (a button, a select, a box you tick, a row of a menu, a summary), while one that can't be pressed keeps
   the arrow; a press shows on every device (`:active`), a hover only where there is one; a disabled button is at half
   opacity; selected words are Ink on Coral; a checkbox, a radio and a slider take the
   action's color (`accent-color`); a text area grows with its words.

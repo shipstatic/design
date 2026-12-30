@@ -231,14 +231,18 @@
     accent-color: var(--color-ink);
   }
 
-  /* Everything you can click shows the hand: a link does in every browser, and the rest, which browsers and
-     Tailwind's base give the arrow, do from here: a button, an input that is one, a file picker's button and a row
-     that opens (summary). One that can't be pressed keeps the arrow. */
-  button:not(:disabled, [aria-disabled="true"]),
-  [role="button"]:not(:disabled, [aria-disabled="true"]),
-  input:is([type="button"], [type="reset"], [type="submit"]):not(:disabled),
-  :not(:disabled)::file-selector-button,
-  summary {
+  /* Everything you can click shows the hand, and one that can't be pressed keeps the arrow. A link has it from every
+     browser; the rest get the arrow from browsers and Tailwind's base, and the hand here. */
+  :is(
+    button,
+    select,
+    summary,
+    input:is([type="button"], [type="reset"], [type="submit"], [type="checkbox"], [type="radio"]),
+    [role="button"],
+    [role="option"],
+    [role^="menuitem"]
+  ):not(:disabled, [aria-disabled="true"]),
+  :not(:disabled)::file-selector-button {
     cursor: pointer;
   }
 

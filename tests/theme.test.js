@@ -240,19 +240,24 @@ describe('the pieces', () => {
     );
   });
 
-  it('show the hand on everything you can click, from the base, and the arrow on a button that can’t be pressed', () => {
-    const at = css.indexOf('button:not(:disabled, [aria-disabled="true"]),');
+  it('show the hand on everything you can click, from the base, and the arrow on what can’t be pressed', () => {
+    const at = css.search(/:is\(\s*button,\s*select,/);
     expect(at).toBeGreaterThan(-1);
     expect(layerOf(at)).toBe('base');
-    const block = css.slice(at, css.indexOf('}', at) + 1);
+    const hand = css.slice(at, css.indexOf('}', at) + 1);
     for (const part of [
-      '[role="button"]:not(:disabled, [aria-disabled="true"])',
-      'input:is([type="button"], [type="reset"], [type="submit"]):not(:disabled)',
-      ':not(:disabled)::file-selector-button',
       'summary',
+      '[type="submit"]',
+      '[type="checkbox"]',
+      '[type="radio"]',
+      '[role="button"]',
+      '[role="option"]',
+      '[role^="menuitem"]',
+      ':not(:disabled, [aria-disabled="true"])',
+      ':not(:disabled)::file-selector-button',
       'cursor: pointer;',
     ]) {
-      expect(block).toContain(part);
+      expect(hand).toContain(part);
     }
     expect(rule('.btn')).not.toContain('cursor');
   });
